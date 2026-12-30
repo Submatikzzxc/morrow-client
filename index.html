@@ -24,268 +24,143 @@
     --red:#ff9da9;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
-
-body {
-    background:var(--bg);
-    color:var(--text);
-    font-family:Inter,Arial,sans-serif;
-    overflow-x:hidden;
-}
-
+* { margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth; }
+body { background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;overflow-x:hidden; }
 body.modal-open { overflow:hidden; }
-a { color:inherit; text-decoration:none; }
+a { color:inherit;text-decoration:none; }
 button,input { font:inherit; }
 button { cursor:pointer; }
 
 .background-glow {
-    position:fixed;
-    width:600px;height:600px;
-    background:#7025c9;
-    filter:blur(190px);
-    opacity:.13;
-    pointer-events:none;
-    z-index:-1;
-    top:-200px;left:35%;
-    animation:glowMove 12s ease-in-out infinite alternate;
+    position:fixed;width:600px;height:600px;background:#7025c9;
+    filter:blur(190px);opacity:.13;pointer-events:none;z-index:-1;
+    top:-200px;left:35%;animation:glowMove 12s ease-in-out infinite alternate;
 }
-
 @keyframes glowMove {
     from { transform:translate(-40px,-20px); }
     to { transform:translate(60px,70px); }
 }
 
 header {
-    min-height:82px;
-    padding:15px 7%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    border-bottom:1px solid rgba(255,255,255,.045);
-    background:rgba(8,7,13,.82);
-    backdrop-filter:blur(20px);
-    position:sticky;
-    top:0;
-    z-index:100;
+    min-height:82px;padding:15px 7%;display:flex;align-items:center;
+    justify-content:space-between;gap:20px;border-bottom:1px solid rgba(255,255,255,.045);
+    background:rgba(8,7,13,.82);backdrop-filter:blur(20px);
+    position:sticky;top:0;z-index:100;
 }
-
 .logo { font-size:22px;font-weight:900;letter-spacing:2px; }
 .logo span,.auth-logo span { color:var(--purple); }
-
 nav { display:flex;gap:30px; }
 nav a { color:#a9a1b6;font-size:13px;transition:.3s; }
 nav a:hover { color:white; }
-
 .header-links { display:flex;align-items:center;gap:10px; }
 
 .header-button {
-    padding:12px 19px;
-    border:1px solid var(--border);
-    border-radius:30px;
-    font-size:12px;
-    background:rgba(174,114,255,.08);
-    transition:.3s;
-    white-space:nowrap;
-    color:white;
+    padding:12px 19px;border:1px solid var(--border);border-radius:30px;
+    font-size:12px;background:rgba(174,114,255,.08);transition:.3s;
+    white-space:nowrap;color:white;
 }
-
-.header-button:hover {
-    background:rgba(174,114,255,.2);
-    border-color:var(--purple);
-    transform:translateY(-2px);
-}
-
+.header-button:hover { background:rgba(174,114,255,.2);border-color:var(--purple);transform:translateY(-2px); }
 .telegram-button { color:#aaa1b5;background:rgba(255,255,255,.025); }
-
 .account-button {
-    background:linear-gradient(110deg,#bd83ff,#8838ed);
-    color:#10091b;
-    border:0;
-    font-weight:800;
-    max-width:150px;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    background:linear-gradient(110deg,#bd83ff,#8838ed);color:#10091b;
+    border:0;font-weight:800;max-width:150px;overflow:hidden;text-overflow:ellipsis;
 }
 
 /* HERO */
 
 .hero {
-    min-height:660px;
-    display:grid;
-    grid-template-columns:1fr 1.1fr;
-    align-items:center;
-    gap:40px;
-    padding:80px 7%;
-    position:relative;
+    min-height:660px;display:grid;grid-template-columns:1fr 1.1fr;
+    align-items:center;gap:40px;padding:80px 7%;position:relative;
 }
-
 .hero::before {
-    content:"";
-    position:absolute;
-    width:450px;height:450px;
-    background:var(--purple2);
-    filter:blur(180px);
-    opacity:.15;
-    right:15%;top:10%;
-    z-index:-1;
+    content:"";position:absolute;width:450px;height:450px;background:var(--purple2);
+    filter:blur(180px);opacity:.15;right:15%;top:10%;z-index:-1;
 }
-
 .hero-content { animation:heroEnter .9s ease both; }
-
 @keyframes heroEnter {
     from { opacity:0;transform:translateY(30px); }
     to { opacity:1;transform:translateY(0); }
 }
-
 .tag {
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    border:1px solid var(--border);
-    background:rgba(174,114,255,.07);
-    padding:10px 16px;
-    border-radius:30px;
-    color:#d0adff;
-    font-size:12px;
-    margin-bottom:28px;
+    display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);
+    background:rgba(174,114,255,.07);padding:10px 16px;border-radius:30px;
+    color:#d0adff;font-size:12px;margin-bottom:28px;
 }
-
 .dot {
-    width:7px;height:7px;
-    background:var(--purple);
-    border-radius:50%;
-    box-shadow:0 0 12px var(--purple);
-    animation:dotPulse 2s infinite;
+    width:7px;height:7px;background:var(--purple);border-radius:50%;
+    box-shadow:0 0 12px var(--purple);animation:dotPulse 2s infinite;
 }
-
-@keyframes dotPulse {
-    50% { box-shadow:0 0 22px 5px rgba(174,114,255,.5); }
-}
-
-.hero h1 {
-    font-size:clamp(55px,7vw,94px);
-    line-height:.94;
-    letter-spacing:-6px;
-    font-weight:900;
-}
-
+@keyframes dotPulse { 50% { box-shadow:0 0 22px 5px rgba(174,114,255,.5); } }
+.hero h1 { font-size:clamp(55px,7vw,94px);line-height:.94;letter-spacing:-6px;font-weight:900; }
 .hero h1 span {
     background:linear-gradient(100deg,#d3b0ff,#8d3aff);
-    color:transparent;
-    background-clip:text;
+    color:transparent;background-clip:text;
 }
-
-.hero-description {
-    color:var(--muted);
-    line-height:1.8;
-    font-size:15px;
-    max-width:460px;
-    margin:28px 0 35px;
-}
-
+.hero-description { color:var(--muted);line-height:1.8;font-size:15px;max-width:460px;margin:28px 0 35px; }
 .buttons { display:flex;gap:14px;flex-wrap:wrap; }
-
 .btn {
-    padding:16px 25px;
-    border-radius:30px;
-    font-size:13px;
-    font-weight:700;
-    transition:.35s;
-    display:inline-block;
+    padding:16px 25px;border-radius:30px;font-size:13px;font-weight:700;
+    transition:.35s;display:inline-block;
 }
-
 .btn-primary {
-    background:linear-gradient(110deg,#bd83ff,#8838ed);
-    color:#10091b;
+    background:linear-gradient(110deg,#bd83ff,#8838ed);color:#10091b;
     box-shadow:0 0 30px rgba(156,80,255,.2);
 }
-
 .btn-secondary { border:1px solid var(--border);color:white; }
-
-.btn:hover {
-    transform:translateY(-4px);
-    box-shadow:0 10px 35px rgba(156,80,255,.25);
-}
+.btn:hover { transform:translateY(-4px);box-shadow:0 10px 35px rgba(156,80,255,.25); }
 
 /* CLICKGUI */
 
 .preview-wrap { perspective:1400px;animation:previewEnter 1s .15s ease both; }
-
 @keyframes previewEnter {
     from { opacity:0;transform:translateY(35px) scale(.97); }
     to { opacity:1;transform:translateY(0) scale(1); }
 }
-
 .client-window {
-    background:rgba(17,14,27,.96);
-    border:1px solid rgba(177,113,255,.35);
-    border-radius:25px;
-    overflow:hidden;
-    box-shadow:0 20px 100px rgba(112,38,190,.2);
+    background:rgba(17,14,27,.96);border:1px solid rgba(177,113,255,.35);
+    border-radius:25px;overflow:hidden;box-shadow:0 20px 100px rgba(112,38,190,.2);
     transform:rotateY(-8deg) rotateX(3deg);
     transition:transform 1.1s cubic-bezier(.16,1,.3,1),box-shadow 1.1s,border-color .8s;
 }
-
 .client-window:hover {
     transform:rotateY(0) rotateX(0) translateY(-7px) scale(1.008);
     box-shadow:0 30px 120px rgba(112,38,190,.32);
     border-color:rgba(177,113,255,.55);
 }
-
 .client-header {
-    height:58px;padding:0 23px;
-    display:flex;align-items:center;justify-content:space-between;
-    border-bottom:1px solid var(--border);
+    height:58px;padding:0 23px;display:flex;align-items:center;
+    justify-content:space-between;border-bottom:1px solid var(--border);
 }
-
 .client-name { font-weight:900;letter-spacing:1px;color:#c99cff; }
 .client-version { color:var(--muted);font-size:11px; }
-
-.client-body {
-    display:grid;
-    grid-template-columns:125px 1fr;
-    min-height:285px;
-    padding:16px;gap:15px;
-}
-
+.client-body { display:grid;grid-template-columns:125px 1fr;min-height:285px;padding:16px;gap:15px; }
 .sidebar { display:flex;flex-direction:column;gap:9px; }
-
 .side-item {
-    padding:12px 10px;color:#958ba7;font-size:11px;
-    border-radius:12px;transition:.4s;cursor:pointer;user-select:none;
+    padding:12px 10px;color:#958ba7;font-size:11px;border-radius:12px;
+    transition:.4s;cursor:pointer;user-select:none;
 }
-
 .side-item:hover { color:white;background:rgba(158,91,255,.1);transform:translateX(3px); }
 .side-item.active { color:#d8b9ff;background:rgba(158,91,255,.2);box-shadow:inset 2px 0 var(--purple); }
-
 .modules { display:flex;flex-direction:column;gap:11px;min-width:0; }
-
 .module {
-    background:#1d1928;border:1px solid rgba(255,255,255,.025);
-    border-radius:16px;padding:15px;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    transition:.5s cubic-bezier(.16,1,.3,1);
+    background:#1d1928;border:1px solid rgba(255,255,255,.025);border-radius:16px;
+    padding:15px;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;transition:.5s cubic-bezier(.16,1,.3,1);
 }
-
 .module:hover { background:#262033;border-color:rgba(174,114,255,.25);transform:translateX(4px); }
 .module-title { font-size:12px;font-weight:700; }
 .module-desc { color:#82788f;font-size:10px;margin-top:5px; }
-
 .module.entering { opacity:0;transform:translateY(14px) scale(.97); }
 .module.entered { opacity:1;transform:translateY(0) scale(1); }
 .module.leaving { opacity:0;transform:translateY(-9px) scale(.97); }
-
 .toggle {
     width:37px;height:20px;border-radius:20px;background:#41374e;padding:3px;
     flex-shrink:0;cursor:pointer;position:relative;transition:.55s;
 }
-
 .toggle::after {
-    content:"";position:absolute;top:3px;left:3px;
-    height:14px;width:14px;background:#aaa0b7;border-radius:50%;transition:.65s;
+    content:"";position:absolute;top:3px;left:3px;height:14px;width:14px;
+    background:#aaa0b7;border-radius:50%;transition:.65s;
 }
-
 .toggle:active { transform:scale(.94); }
 .toggle.on { background:#a35af4;box-shadow:0 0 13px rgba(163,90,244,.35); }
 .toggle.on::after { transform:translateX(17px);background:white; }
@@ -293,30 +168,20 @@ nav a:hover { color:white; }
 /* SECTIONS */
 
 .section { padding:90px 7%; }
-
 .section-heading { text-align:center;margin-bottom:45px; }
 .section-heading small { color:var(--purple);letter-spacing:3px;font-size:10px;font-weight:800; }
 .section-heading h2 { font-size:clamp(30px,4vw,45px);margin:15px 0;letter-spacing:-1.5px; }
 .section-heading p { color:var(--muted);font-size:14px; }
-
-.features {
-    display:grid;grid-template-columns:repeat(3,1fr);
-    gap:17px;max-width:1150px;margin:auto;
-}
-
+.features { display:grid;grid-template-columns:repeat(3,1fr);gap:17px;max-width:1150px;margin:auto; }
 .feature-card {
-    padding:30px;min-height:185px;border-radius:22px;
-    border:1px solid var(--border);
-    background:linear-gradient(145deg,#171321,#0e0c14);
-    transition:.4s;position:relative;overflow:hidden;
+    padding:30px;min-height:185px;border-radius:22px;border:1px solid var(--border);
+    background:linear-gradient(145deg,#171321,#0e0c14);transition:.4s;position:relative;overflow:hidden;
 }
-
 .feature-card::before,.price-card::before {
     content:"";position:absolute;inset:0;
     background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(174,114,255,.13),transparent 55%);
     opacity:0;transition:opacity .3s;pointer-events:none;
 }
-
 .feature-card:hover::before,.price-card:hover::before { opacity:1; }
 .feature-card:hover { transform:translateY(-7px);border-color:rgba(174,114,255,.5); }
 .feature-icon { font-size:25px;color:var(--purple);margin-bottom:23px; }
@@ -327,28 +192,35 @@ nav a:hover { color:white; }
 
 .changelog { padding:100px 7%;position:relative;overflow:hidden; }
 .changelog-container { max-width:900px;margin:0 auto; }
-
 .changelog-card {
-    padding:35px;border:1px solid rgba(174,114,255,.22);
-    border-radius:25px;background:linear-gradient(145deg,rgba(30,22,43,.94),rgba(13,11,19,.96));
+    padding:35px;border:1px solid rgba(174,114,255,.22);border-radius:25px;
+    background:linear-gradient(145deg,rgba(30,22,43,.94),rgba(13,11,19,.96));
     box-shadow:0 20px 80px rgba(112,38,190,.1);transition:.6s;
 }
-
 .changelog-card:hover { transform:translateY(-5px);border-color:rgba(174,114,255,.45); }
-
 .changelog-top { display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap; }
 .version-info { display:flex;align-items:center;gap:13px; }
 .version-number { font-size:27px;font-weight:900; }
-.latest-badge { padding:7px 12px;border-radius:20px;background:rgba(174,114,255,.13);border:1px solid rgba(174,114,255,.25);color:#d4b4ff;font-size:10px;font-weight:800; }
+.latest-badge {
+    padding:7px 12px;border-radius:20px;background:rgba(174,114,255,.13);
+    border:1px solid rgba(174,114,255,.25);color:#d4b4ff;font-size:10px;font-weight:800;
+}
 .changelog-date { color:var(--muted);font-size:12px; }
 .changelog-divider { height:1px;background:linear-gradient(90deg,rgba(174,114,255,.3),rgba(255,255,255,.04));margin:25px 0; }
 .changelog-description { color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:25px; }
 .changelog-list { display:grid;gap:17px; }
 .change-item { display:flex;align-items:flex-start;gap:13px; }
-.change-icon { width:27px;height:27px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(174,114,255,.12);color:#c99cff; }
+.change-icon {
+    width:27px;height:27px;flex-shrink:0;display:flex;align-items:center;
+    justify-content:center;border-radius:9px;background:rgba(174,114,255,.12);color:#c99cff;
+}
 .change-text strong { display:block;font-size:13px;margin-bottom:5px; }
 .change-text span { display:block;color:var(--muted);font-size:11px;line-height:1.6; }
-.changelog-footer { display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);color:#82788f;font-size:10px; }
+.changelog-footer {
+    display:flex;justify-content:space-between;align-items:center;gap:15px;
+    flex-wrap:wrap;margin-top:30px;padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.06);color:#82788f;font-size:10px;
+}
 .changelog-status { display:flex;align-items:center;gap:8px; }
 .status-dot { width:7px;height:7px;border-radius:50%;background:#a35af4;box-shadow:0 0 10px rgba(163,90,244,.7); }
 
@@ -356,12 +228,10 @@ nav a:hover { color:white; }
 
 .pricing { padding:100px 7%;background:radial-gradient(ellipse at center,rgba(115,53,183,.1),transparent 65%); }
 .pricing-grid { max-width:1100px;margin:45px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px; }
-
 .price-card {
     padding:32px;background:#13101a;border:1px solid var(--border);
     border-radius:24px;transition:.4s;position:relative;overflow:hidden;
 }
-
 .price-card:hover { transform:translateY(-8px);border-color:var(--purple); }
 .price-card.popular { border-color:#a45bff;background:linear-gradient(150deg,#21152f,#120e19); }
 .price-card h3 { font-size:21px; }
@@ -371,7 +241,10 @@ nav a:hover { color:white; }
 .price-card li::before { content:"✓";color:var(--purple);margin-right:10px; }
 .price-card .btn { display:block;text-align:center;border:1px solid var(--border);position:relative;z-index:1; }
 .price-card .btn-primary { border:none; }
-.popular-label { position:absolute;top:13px;right:23px;background:linear-gradient(110deg,#bd83ff,#8838ed);color:#140b20;padding:7px 14px;border-radius:20px;font-size:10px;font-weight:800; }
+.popular-label {
+    position:absolute;top:13px;right:23px;background:linear-gradient(110deg,#bd83ff,#8838ed);
+    color:#140b20;padding:7px 14px;border-radius:20px;font-size:10px;font-weight:800;
+}
 
 /* REVEAL */
 
@@ -381,86 +254,63 @@ nav a:hover { color:white; }
 /* FOOTER */
 
 footer {
-    border-top:1px solid var(--border);padding:35px 7%;
-    display:flex;justify-content:space-between;align-items:center;gap:20px;
-    color:#797184;font-size:11px;
+    border-top:1px solid var(--border);padding:35px 7%;display:flex;
+    justify-content:space-between;align-items:center;gap:20px;color:#797184;font-size:11px;
 }
 footer strong { color:white; }
 
 /* MODAL */
 
 .auth-overlay {
-    position:fixed;inset:0;z-index:1000;
-    display:flex;align-items:center;justify-content:center;padding:20px;
-    background:rgba(3,2,7,.82);backdrop-filter:blur(14px);
-    opacity:0;visibility:hidden;transition:.35s;overflow-y:auto;
+    position:fixed;inset:0;z-index:1000;display:flex;align-items:center;
+    justify-content:center;padding:20px;background:rgba(3,2,7,.82);
+    backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:.35s;overflow-y:auto;
 }
-
 .auth-overlay.open { opacity:1;visibility:visible; }
-
 .auth-modal {
-    width:100%;max-width:460px;padding:36px;position:relative;
-    border-radius:25px;border:1px solid rgba(174,114,255,.3);
-    background:linear-gradient(145deg,#1b1526,#0d0b13);
+    width:100%;max-width:460px;padding:36px;position:relative;border-radius:25px;
+    border:1px solid rgba(174,114,255,.3);background:linear-gradient(145deg,#1b1526,#0d0b13);
     box-shadow:0 25px 100px rgba(112,38,190,.25);
     transform:translateY(25px) scale(.97);opacity:0;
-    transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s;
-    margin:auto;
+    transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s;margin:auto;
 }
-
 .auth-modal.dashboard-mode { max-width:850px; }
-
 .auth-overlay.open .auth-modal { transform:translateY(0) scale(1);opacity:1; }
-
 .auth-close {
-    position:absolute;top:17px;right:19px;
-    border:0;background:transparent;color:#9b91a8;font-size:25px;z-index:5;transition:.25s;
+    position:absolute;top:17px;right:19px;border:0;background:transparent;
+    color:#9b91a8;font-size:25px;z-index:5;transition:.25s;
 }
-
 .auth-close:hover { color:white;transform:rotate(90deg); }
-
 .auth-logo { text-align:center;font-weight:900;letter-spacing:3px;font-size:21px;margin-bottom:10px; }
 .auth-subtitle { color:var(--muted);text-align:center;font-size:12px;margin-bottom:26px; }
-
 .auth-tabs { display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border-radius:14px;background:#100d17;margin-bottom:24px; }
 .auth-tab { border:0;padding:12px;border-radius:10px;background:transparent;color:#92889f;font-size:12px;font-weight:700;transition:.3s; }
 .auth-tab.active { background:rgba(174,114,255,.17);color:#e1c9ff;box-shadow:inset 0 0 0 1px rgba(174,114,255,.18); }
-
 .auth-form { display:none;animation:formEnter .35s ease both; }
 .auth-form.active { display:block; }
-
 @keyframes formEnter {
     from { opacity:0;transform:translateY(8px); }
     to { opacity:1;transform:translateY(0); }
 }
-
 .auth-label { display:block;color:#c9bfd4;font-size:11px;font-weight:600;margin:0 0 9px 2px; }
 .auth-field { margin-bottom:17px; }
-
 .auth-input {
-    width:100%;padding:15px 16px;border-radius:12px;
-    border:1px solid rgba(190,140,255,.14);outline:none;
-    background:#100d17;color:white;font-size:13px;transition:.3s;
+    width:100%;padding:15px 16px;border-radius:12px;border:1px solid rgba(190,140,255,.14);
+    outline:none;background:#100d17;color:white;font-size:13px;transition:.3s;
 }
-
 .auth-input::placeholder { color:#665e70; }
 .auth-input:focus { border-color:var(--purple);box-shadow:0 0 0 3px rgba(174,114,255,.1);background:#151020; }
-
 .auth-submit {
     width:100%;padding:15px;border:0;border-radius:13px;
-    background:linear-gradient(110deg,#bd83ff,#8838ed);
-    color:#12091d;font-weight:900;font-size:13px;margin-top:5px;
-    box-shadow:0 8px 25px rgba(156,80,255,.16);transition:.3s;
+    background:linear-gradient(110deg,#bd83ff,#8838ed);color:#12091d;
+    font-weight:900;font-size:13px;margin-top:5px;box-shadow:0 8px 25px rgba(156,80,255,.16);transition:.3s;
 }
-
 .auth-submit:hover { transform:translateY(-2px);box-shadow:0 12px 32px rgba(156,80,255,.3); }
 .auth-submit:disabled { opacity:.55;cursor:not-allowed;transform:none; }
-
 .auth-message,.account-message {
-    display:none;padding:13px 14px;border-radius:12px;
-    font-size:11px;line-height:1.6;margin-bottom:17px;overflow-wrap:anywhere;
+    display:none;padding:13px 14px;border-radius:12px;font-size:11px;
+    line-height:1.6;margin-bottom:17px;overflow-wrap:anywhere;
 }
-
 .auth-message.show,.account-message.show { display:block; }
 .auth-message.success,.account-message.success { color:#c6f4d5;background:rgba(47,170,99,.1);border:1px solid rgba(47,170,99,.25); }
 .auth-message.error,.account-message.error { color:#ffc6ce;background:rgba(220,70,90,.1);border:1px solid rgba(220,70,90,.22); }
@@ -470,94 +320,70 @@ footer strong { color:white; }
 
 .account-panel { display:none; }
 .account-panel.active { display:block;animation:formEnter .4s ease both; }
-
 .dashboard-header {
-    display:flex;align-items:center;justify-content:space-between;
-    gap:15px;padding:3px 0 24px;border-bottom:1px solid rgba(255,255,255,.07);
+    display:flex;align-items:center;justify-content:space-between;gap:15px;
+    padding:3px 0 24px;border-bottom:1px solid rgba(255,255,255,.07);
 }
-
 .dashboard-title { font-size:21px;font-weight:900;letter-spacing:-.7px; }
 .dashboard-caption { color:var(--muted);font-size:11px;margin-top:6px; }
 .dashboard-label { color:#c99cff;font-size:10px;letter-spacing:2px;font-weight:800; }
-
-.dashboard-layout {
-    display:grid;grid-template-columns:190px 1fr;
-    gap:23px;padding-top:23px;min-height:400px;
-}
-
+.dashboard-layout { display:grid;grid-template-columns:190px 1fr;gap:23px;padding-top:23px;min-height:400px; }
 .dashboard-nav { display:flex;flex-direction:column;gap:7px; }
-
 .dashboard-nav button {
-    display:flex;align-items:center;gap:11px;
-    width:100%;padding:14px 13px;border-radius:12px;
-    border:1px solid transparent;background:transparent;
+    display:flex;align-items:center;gap:11px;width:100%;padding:14px 13px;
+    border-radius:12px;border:1px solid transparent;background:transparent;
     color:#92889f;text-align:left;font-size:12px;font-weight:700;transition:.3s;
 }
-
 .dashboard-nav button:hover { color:white;background:rgba(174,114,255,.07); }
 .dashboard-nav button.active { color:#e1c9ff;background:rgba(174,114,255,.14);border-color:rgba(174,114,255,.16); }
 .nav-icon { width:20px;text-align:center;color:var(--purple);font-size:15px; }
-
 .dashboard-content { min-width:0; }
-
 .dashboard-section { display:none;animation:formEnter .3s ease both; }
 .dashboard-section.active { display:block; }
-
 .panel-heading { font-size:17px;font-weight:800;margin-bottom:6px; }
 .panel-description { color:var(--muted);font-size:11px;line-height:1.6;margin-bottom:20px; }
-
 .profile-card {
     padding:22px;border:1px solid var(--border);border-radius:18px;
     background:linear-gradient(135deg,rgba(174,114,255,.11),rgba(255,255,255,.018));
     display:flex;align-items:center;gap:17px;margin-bottom:17px;
 }
-
 .account-avatar {
     width:65px;height:65px;flex-shrink:0;border-radius:20px;
     display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(145deg,#bd83ff,#8838ed);
-    color:#160d21;font-size:25px;font-weight:900;
-    box-shadow:0 8px 30px rgba(156,80,255,.25);
+    background:linear-gradient(145deg,#bd83ff,#8838ed);color:#160d21;
+    font-size:25px;font-weight:900;box-shadow:0 8px 30px rgba(156,80,255,.25);
 }
-
 .account-nickname { font-size:19px;font-weight:900;overflow-wrap:anywhere; }
 .account-email { color:var(--muted);font-size:11px;margin-top:6px;overflow-wrap:anywhere; }
-
 .info-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
-
-.info-card {
-    padding:17px;border:1px solid var(--border);border-radius:15px;
-    background:rgba(255,255,255,.025);min-width:0;
-}
-
+.info-card { padding:17px;border:1px solid var(--border);border-radius:15px;background:rgba(255,255,255,.025);min-width:0; }
 .info-label { color:var(--muted);font-size:10px;margin-bottom:9px; }
 .info-value { font-size:13px;font-weight:800;overflow-wrap:anywhere; }
 .info-sub { color:#82788f;font-size:10px;margin-top:6px; }
 
 .status-pill {
-    display:inline-flex;align-items:center;gap:7px;
-    border:1px solid rgba(230,173,88,.22);
-    background:rgba(230,173,88,.08);color:#e6bd7d;
-    border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800;
+    display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(230,173,88,.22);
+    background:rgba(230,173,88,.08);color:#e6bd7d;border-radius:30px;
+    padding:7px 11px;font-size:10px;font-weight:800;
 }
-
 .status-pill::before { content:"";width:6px;height:6px;border-radius:50%;background:#e6ad58; }
-
-.status-pill.verified {
+.status-pill.verified,.status-pill.active-status {
     color:#a6e8bd;border-color:rgba(114,217,155,.22);background:rgba(114,217,155,.08);
 }
-.status-pill.verified::before { background:var(--green); }
+.status-pill.verified::before,.status-pill.active-status::before { background:var(--green); }
+.status-pill.expired-status {
+    color:#ffabb5;border-color:rgba(255,110,130,.22);background:rgba(255,90,110,.08);
+}
+.status-pill.expired-status::before { background:#ff7d8e; }
 
 .license-card {
     padding:25px;border:1px solid var(--border);border-radius:18px;
     background:linear-gradient(145deg,#1a1424,#100d16);position:relative;overflow:hidden;
 }
-
 .license-card::after {
-    content:"";position:absolute;width:180px;height:180px;
-    background:var(--purple2);filter:blur(100px);opacity:.16;right:-50px;top:-80px;
+    content:"";position:absolute;width:180px;height:180px;background:var(--purple2);
+    filter:blur(100px);opacity:.16;right:-50px;top:-80px;
 }
-
 .license-top { display:flex;justify-content:space-between;gap:10px;align-items:center;position:relative;z-index:1; }
 .license-name { font-size:18px;font-weight:900; }
 .license-price { font-size:11px;color:var(--muted);margin-top:7px; }
@@ -566,65 +392,61 @@ footer strong { color:white; }
 .license-empty h3 { font-size:15px;margin-bottom:8px; }
 .license-empty p { color:var(--muted);font-size:11px;line-height:1.7;max-width:350px;margin:auto; }
 
+.license-details {
+    position:relative;z-index:1;margin-top:25px;display:grid;
+    grid-template-columns:1fr 1fr;gap:12px;
+}
+.license-detail {
+    padding:15px;border:1px solid rgba(255,255,255,.07);
+    border-radius:13px;background:rgba(255,255,255,.025);
+}
+.license-detail-label { color:var(--muted);font-size:9px;margin-bottom:8px; }
+.license-detail-value { font-size:12px;font-weight:800;overflow-wrap:anywhere; }
+
 .client-download-card {
     padding:22px;border:1px solid var(--border);border-radius:17px;
     background:linear-gradient(135deg,#1a1424,#100d16);
     display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-
 .download-left { display:flex;align-items:center;gap:14px; }
 .download-icon {
-    width:48px;height:48px;border-radius:15px;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(174,114,255,.13);color:#d0adff;font-size:22px;
+    width:48px;height:48px;border-radius:15px;display:flex;align-items:center;
+    justify-content:center;background:rgba(174,114,255,.13);color:#d0adff;font-size:22px;
 }
-
 .download-name { font-size:14px;font-weight:800; }
 .download-version { color:var(--muted);font-size:10px;margin-top:6px; }
-
 .soon-button {
-    padding:12px 17px;border-radius:11px;
-    background:rgba(174,114,255,.1);border:1px solid var(--border);
-    color:#c9a5ff;font-size:10px;font-weight:800;white-space:nowrap;
+    padding:12px 17px;border-radius:11px;background:rgba(174,114,255,.1);
+    border:1px solid var(--border);color:#c9a5ff;font-size:10px;font-weight:800;white-space:nowrap;
 }
-
 .settings-card {
     padding:20px;border:1px solid var(--border);border-radius:16px;
     background:rgba(255,255,255,.02);margin-bottom:14px;
 }
-
 .settings-title { font-size:13px;font-weight:800;margin-bottom:7px; }
 .settings-description { color:var(--muted);font-size:10px;line-height:1.6;margin-bottom:15px; }
-
 .edit-row { display:flex;gap:9px; }
 .edit-row .auth-input { min-width:0; }
-
 .account-save {
     padding:0 17px;border:0;border-radius:12px;
     background:linear-gradient(110deg,#bd83ff,#8838ed);
     color:#12091d;font-size:11px;font-weight:900;transition:.3s;white-space:nowrap;
 }
-
 .account-save:hover { transform:translateY(-2px); }
 .account-save:disabled { opacity:.55;cursor:not-allowed; }
-
 .security-row {
     display:flex;align-items:center;justify-content:space-between;gap:15px;
     padding:14px 0;border-top:1px solid rgba(255,255,255,.06);
 }
-
 .security-row strong { display:block;font-size:11px; }
 .security-row span { display:block;color:var(--muted);font-size:10px;margin-top:5px; }
-
 .logout-button {
     width:100%;padding:14px;border:1px solid rgba(255,110,130,.2);
-    border-radius:12px;background:rgba(255,90,110,.06);
-    color:#ff9da9;font-size:12px;font-weight:700;transition:.3s;
+    border-radius:12px;background:rgba(255,90,110,.06);color:#ff9da9;
+    font-size:12px;font-weight:700;transition:.3s;
 }
-
 .logout-button:hover { background:rgba(255,90,110,.13);border-color:rgba(255,110,130,.4); }
 .logout-button:disabled { opacity:.55;cursor:not-allowed; }
-
 .account-divider { height:1px;background:rgba(255,255,255,.06);margin:18px 0; }
 
 @media(max-width:850px) {
@@ -638,7 +460,6 @@ footer strong { color:white; }
     nav { display:none; }
     .auth-modal.dashboard-mode { max-width:700px; }
 }
-
 @media(max-width:600px) {
     header { padding:14px 20px; }
     .header-links { gap:6px; }
@@ -666,18 +487,14 @@ footer strong { color:white; }
     .edit-row { flex-direction:column; }
     .account-save { padding:14px; }
 }
-
 @media(max-width:380px) {
-    .info-grid { grid-template-columns:1fr; }
+    .info-grid,.license-details { grid-template-columns:1fr; }
     .dashboard-nav button { font-size:9px; }
 }
-
 @media(prefers-reduced-motion:reduce) {
     *,*::before,*::after {
-        animation-duration:.01ms!important;
-        animation-iteration-count:1!important;
-        scroll-behavior:auto!important;
-        transition-duration:.01ms!important;
+        animation-duration:.01ms!important;animation-iteration-count:1!important;
+        scroll-behavior:auto!important;transition-duration:.01ms!important;
     }
     .reveal { opacity:1;transform:none; }
 }
@@ -690,7 +507,6 @@ footer strong { color:white; }
 
 <header>
     <a href="#" class="logo">MORROW<span>.</span></a>
-
     <nav>
         <a href="#">Главная</a>
         <a href="#features">Возможности</a>
@@ -698,7 +514,6 @@ footer strong { color:white; }
         <a href="#pricing">Цены</a>
         <a href="#contacts">Контакты</a>
     </nav>
-
     <div class="header-links">
         <a href="https://discord.gg/jxM94XcZbm" class="header-button" target="_blank" rel="noopener noreferrer">Discord ↗</a>
         <span class="header-button telegram-button">Telegram: Скоро..</span>
@@ -946,6 +761,7 @@ footer strong { color:white; }
                 <div class="dashboard-content">
 
                     <!-- OVERVIEW -->
+
                     <section class="dashboard-section active" id="page-overview">
                         <div class="panel-heading">Добро пожаловать!</div>
                         <p class="panel-description">Здесь находится основная информация о твоём аккаунте.</p>
@@ -976,13 +792,14 @@ footer strong { color:white; }
                             </div>
                             <div class="info-card">
                                 <div class="info-label">ЛИЦЕНЗИЯ</div>
-                                <div class="info-value">Не активна</div>
-                                <div class="info-sub">Пока нет приобретённого доступа</div>
+                                <div class="info-value" id="overviewLicenseStatus">Загрузка...</div>
+                                <div class="info-sub" id="overviewLicensePlan">Проверяем подписку</div>
                             </div>
                         </div>
                     </section>
 
                     <!-- LICENSE -->
+
                     <section class="dashboard-section" id="page-license">
                         <div class="panel-heading">Моя лицензия</div>
                         <p class="panel-description">Информация о приобретённом доступе к Morrow Client.</p>
@@ -990,15 +807,27 @@ footer strong { color:white; }
                         <div class="license-card">
                             <div class="license-top">
                                 <div>
-                                    <div class="license-name">Morrow Client</div>
-                                    <div class="license-price">CLIENT ACCESS</div>
+                                    <div class="license-name" id="licensePlanName">Morrow Client</div>
+                                    <div class="license-price" id="licensePlanCode">CLIENT ACCESS</div>
                                 </div>
-                                <span class="status-pill">Не активна</span>
+                                <span class="status-pill" id="licenseStatus">Загрузка...</span>
                             </div>
-                            <div class="license-empty">
+
+                            <div class="license-empty" id="licenseEmpty">
                                 <div class="license-symbol">✦</div>
-                                <h3>У тебя пока нет лицензии</h3>
-                                <p>После приобретения доступа информация о тарифе и сроке действия появится здесь.</p>
+                                <h3 id="licenseEmptyTitle">Проверяем лицензию</h3>
+                                <p id="licenseEmptyText">Загружаем информацию о твоём доступе.</p>
+                            </div>
+
+                            <div class="license-details" id="licenseDetails" hidden>
+                                <div class="license-detail">
+                                    <div class="license-detail-label">ДАТА АКТИВАЦИИ</div>
+                                    <div class="license-detail-value" id="licenseStartDate">—</div>
+                                </div>
+                                <div class="license-detail">
+                                    <div class="license-detail-label">ДЕЙСТВУЕТ ДО</div>
+                                    <div class="license-detail-value" id="licenseEndDate">—</div>
+                                </div>
                             </div>
                         </div>
 
@@ -1008,6 +837,7 @@ footer strong { color:white; }
                     </section>
 
                     <!-- CLIENT -->
+
                     <section class="dashboard-section" id="page-client">
                         <div class="panel-heading">Мой клиент</div>
                         <p class="panel-description">Всё необходимое для работы с Morrow Client.</p>
@@ -1038,6 +868,7 @@ footer strong { color:white; }
                     </section>
 
                     <!-- SETTINGS -->
+
                     <section class="dashboard-section" id="page-settings">
                         <div class="panel-heading">Настройки аккаунта</div>
                         <p class="panel-description">Управляй данными своего профиля.</p>
@@ -1250,6 +1081,9 @@ const loginSubmit = loginForm.querySelector('button[type="submit"]');
 const registerSubmit = registerForm.querySelector('button[type="submit"]');
 
 let currentSession = null;
+let subscriptionRequestId = 0;
+
+/* MODAL */
 
 function openModal() {
     overlay.classList.add('open');
@@ -1308,6 +1142,165 @@ function showAuthForms(tab='login') {
     switchTab(tab);
 }
 
+/* SUBSCRIPTIONS */
+
+const planNames = {
+    '30d':'Morrow 30d',
+    '1year':'Morrow 1 Year',
+    'forever':'Morrow Forever'
+};
+
+function formatDate(value) {
+    if (!value) return '—';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return '—';
+
+    return date.toLocaleDateString('ru-RU',{
+        day:'2-digit',
+        month:'long',
+        year:'numeric'
+    });
+}
+
+function setLicenseStatus(text,type='') {
+    const status = document.getElementById('licenseStatus');
+    status.textContent = text;
+    status.className = `status-pill ${type}`.trim();
+}
+
+function showNoLicense(message='После приобретения доступа информация о тарифе и сроке действия появится здесь.') {
+    document.getElementById('licensePlanName').textContent = 'Morrow Client';
+    document.getElementById('licensePlanCode').textContent = 'CLIENT ACCESS';
+
+    setLicenseStatus('Не активна');
+
+    document.getElementById('licenseEmpty').hidden = false;
+    document.getElementById('licenseDetails').hidden = true;
+
+    document.getElementById('licenseEmptyTitle').textContent = 'У тебя пока нет лицензии';
+    document.getElementById('licenseEmptyText').textContent = message;
+
+    document.getElementById('overviewLicenseStatus').textContent = 'Не активна';
+    document.getElementById('overviewLicensePlan').textContent = 'Нет активной подписки';
+}
+
+function showLicenseLoading() {
+    document.getElementById('licensePlanName').textContent = 'Morrow Client';
+    document.getElementById('licensePlanCode').textContent = 'CLIENT ACCESS';
+
+    setLicenseStatus('Загрузка...');
+
+    document.getElementById('licenseEmpty').hidden = false;
+    document.getElementById('licenseDetails').hidden = true;
+
+    document.getElementById('licenseEmptyTitle').textContent = 'Проверяем лицензию';
+    document.getElementById('licenseEmptyText').textContent = 'Загружаем информацию о твоём доступе.';
+
+    document.getElementById('overviewLicenseStatus').textContent = 'Загрузка...';
+    document.getElementById('overviewLicensePlan').textContent = 'Проверяем подписку';
+}
+
+function showLicenseError() {
+    document.getElementById('licensePlanName').textContent = 'Morrow Client';
+    document.getElementById('licensePlanCode').textContent = 'CLIENT ACCESS';
+
+    setLicenseStatus('Ошибка');
+
+    document.getElementById('licenseEmpty').hidden = false;
+    document.getElementById('licenseDetails').hidden = true;
+
+    document.getElementById('licenseEmptyTitle').textContent = 'Не удалось загрузить лицензию';
+    document.getElementById('licenseEmptyText').textContent = 'Проверь подключение и попробуй открыть личный кабинет ещё раз.';
+
+    document.getElementById('overviewLicenseStatus').textContent = 'Ошибка';
+    document.getElementById('overviewLicensePlan').textContent = 'Не удалось получить данные';
+}
+
+function showActiveLicense(subscription) {
+    const planName = planNames[subscription.plan_code] || 'Morrow Client';
+
+    document.getElementById('licensePlanName').textContent = planName;
+    document.getElementById('licensePlanCode').textContent = subscription.plan_code.toUpperCase();
+
+    setLicenseStatus('Активна','active-status');
+
+    document.getElementById('licenseEmpty').hidden = true;
+    document.getElementById('licenseDetails').hidden = false;
+
+    document.getElementById('licenseStartDate').textContent = formatDate(subscription.starts_at);
+
+    document.getElementById('licenseEndDate').textContent =
+        subscription.plan_code === 'forever' || !subscription.expires_at
+            ? 'Навсегда'
+            : formatDate(subscription.expires_at);
+
+    document.getElementById('overviewLicenseStatus').textContent = 'Активна';
+    document.getElementById('overviewLicensePlan').textContent = planName;
+}
+
+async function loadSubscription(user) {
+    const requestId = ++subscriptionRequestId;
+
+    showLicenseLoading();
+
+    try {
+        const {data,error} = await supabase
+            .from('subscriptions')
+            .select('id,plan_code,status,starts_at,expires_at,created_at')
+            .eq('user_id',user.id)
+            .order('starts_at',{ascending:false});
+
+        if (error) throw error;
+
+        // Игнорируем ответ от предыдущего пользователя/сеанса.
+        if (requestId !== subscriptionRequestId || currentSession?.user?.id !== user.id) {
+            return;
+        }
+
+        const now = Date.now();
+
+        const activeSubscription = (data || []).find(subscription => {
+            if (subscription.status !== 'active') return false;
+
+            if (subscription.plan_code === 'forever' || !subscription.expires_at) {
+                return true;
+            }
+
+            return new Date(subscription.expires_at).getTime() > now;
+        });
+
+        if (activeSubscription) {
+            showActiveLicense(activeSubscription);
+        } else {
+            const hasExpired = (data || []).some(subscription =>
+                subscription.status === 'expired' ||
+                (
+                    subscription.status === 'active' &&
+                    subscription.expires_at &&
+                    new Date(subscription.expires_at).getTime() <= now
+                )
+            );
+
+            showNoLicense(
+                hasExpired
+                    ? 'Срок действия твоей предыдущей лицензии закончился. Выбери тариф, чтобы получить доступ снова.'
+                    : 'После приобретения доступа информация о тарифе и сроке действия появится здесь.'
+            );
+        }
+
+    } catch(error) {
+        console.error('Subscription loading error:',error);
+
+        if (requestId === subscriptionRequestId) {
+            showLicenseError();
+        }
+    }
+}
+
+/* ACCOUNT */
+
 function showAccount(user) {
     modal.classList.add('dashboard-mode');
     authForms.style.display = 'none';
@@ -1329,6 +1322,7 @@ function showAccount(user) {
     emailStatus.classList.toggle('verified',confirmed);
 
     const created = user.created_at ? new Date(user.created_at) : null;
+
     document.getElementById('accountCreated').textContent =
         created && !isNaN(created) ? created.toLocaleDateString('ru-RU') : 'Недоступно';
 
@@ -1336,9 +1330,11 @@ function showAccount(user) {
 }
 
 function resetAccountUI() {
+    subscriptionRequestId++;
     currentSession = null;
     accountButton.textContent = 'Войти';
     showAuthForms('login');
+    showNoLicense();
 }
 
 async function syncSession(session) {
@@ -1350,13 +1346,17 @@ async function syncSession(session) {
     }
 
     showAccount(session.user);
+    await loadSubscription(session.user);
 }
+
+/* EVENTS */
 
 accountButton.addEventListener('click',async () => {
     openModal();
 
     if (currentSession?.user) {
         showAccount(currentSession.user);
+        await loadSubscription(currentSession.user);
     } else {
         showAuthForms('login');
     }
