@@ -53,11 +53,12 @@ a {
 }
 
 header {
-    height: 82px;
-    padding: 0 7%;
+    min-height: 82px;
+    padding: 15px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
     border-bottom: 1px solid rgba(255,255,255,.045);
     background: rgba(8,7,13,.8);
     backdrop-filter: blur(20px);
@@ -91,18 +92,35 @@ nav a:hover {
     color: white;
 }
 
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .header-button {
-    padding: 12px 21px;
+    padding: 12px 19px;
     border: 1px solid var(--border);
     border-radius: 30px;
-    font-size: 13px;
+    font-size: 12px;
     background: rgba(174,114,255,.08);
     transition: .25s;
+    white-space: nowrap;
 }
 
 .header-button:hover {
     background: rgba(174,114,255,.2);
     border-color: var(--purple);
+    transform: translateY(-2px);
+}
+
+.telegram-button {
+    color: #aaa1b5;
+    background: rgba(255,255,255,.025);
+}
+
+.telegram-button:hover {
+    color: white;
 }
 
 .hero {
@@ -260,6 +278,7 @@ nav a:hover {
     color: #958ba7;
     font-size: 11px;
     border-radius: 12px;
+    transition: .2s;
 }
 
 .side-item.active {
@@ -507,6 +526,10 @@ footer strong {
 }
 
 @media(max-width:850px) {
+    header {
+        flex-wrap: wrap;
+    }
+
     .hero {
         grid-template-columns: 1fr;
         text-align: center;
@@ -542,12 +565,16 @@ footer strong {
 
 @media(max-width:450px) {
     header {
-        padding: 0 20px;
+        padding: 14px 20px;
+    }
+
+    .header-links {
+        gap: 6px;
     }
 
     .header-button {
-        font-size: 11px;
-        padding: 10px 13px;
+        font-size: 10px;
+        padding: 10px 12px;
     }
 
     .hero {
@@ -594,7 +621,18 @@ footer strong {
         <a href="#contacts">Контакты</a>
     </nav>
 
-    <a href="#contacts" class="header-button">Присоединиться ↗</a>
+    <div class="header-links">
+        <a href="https://discord.gg/jxM94XcZbm"
+           class="header-button"
+           target="_blank"
+           rel="noopener noreferrer">
+            Discord ↗
+        </a>
+
+        <span class="header-button telegram-button">
+            Telegram: Скоро..
+        </span>
+    </div>
 </header>
 
 <main>
@@ -626,42 +664,41 @@ footer strong {
 
             <div class="client-body">
                 <div class="sidebar">
-                    <div class="side-item active">✦ Combat</div>
-                    <div class="side-item">◈ Movement</div>
-                    <div class="side-item">◇ Render</div>
-                    <div class="side-item">♙ Player</div>
-                    <div class="side-item">✧ Misc</div>
+                    <div class="side-item active">✦ Visuals</div>
+                    <div class="side-item">◈ HUD</div>
+                    <div class="side-item">◇ Utilities</div>
+                    <div class="side-item">⚙ Config</div>
                 </div>
 
                 <div class="modules">
                     <div class="module">
                         <div>
-                            <div class="module-title">Aim Assist</div>
-                            <div class="module-desc">Combat module</div>
+                            <div class="module-title">Fullbright</div>
+                            <div class="module-desc">Visual module</div>
                         </div>
                         <div class="toggle on"></div>
                     </div>
 
                     <div class="module">
                         <div>
-                            <div class="module-title">Velocity</div>
-                            <div class="module-desc">Module settings</div>
+                            <div class="module-title">Target HUD</div>
+                            <div class="module-desc">HUD module</div>
                         </div>
                         <div class="toggle"></div>
                     </div>
 
                     <div class="module">
                         <div>
-                            <div class="module-title">Auto Clicker</div>
-                            <div class="module-desc">Combat module</div>
+                            <div class="module-title">Notifications</div>
+                            <div class="module-desc">Utility module</div>
                         </div>
                         <div class="toggle"></div>
                     </div>
 
                     <div class="module">
                         <div>
-                            <div class="module-title">Sprint</div>
-                            <div class="module-desc">Movement module</div>
+                            <div class="module-title">Interface</div>
+                            <div class="module-desc">Config module</div>
                         </div>
                         <div class="toggle on"></div>
                     </div>
