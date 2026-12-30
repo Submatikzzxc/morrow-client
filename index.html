@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morrow Client — Beyond the ordinary</title>
+    <meta name="description" content="Morrow Client — новый взгляд на Minecraft.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #09080e;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #b58aff;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        nav a:hover {
+            color: #b58aff;
+        }
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #8b42ff;
+            filter: blur(180px);
+            opacity: .19;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 750px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 18px;
+            border: 1px solid #46345f;
+            border-radius: 30px;
+            color: #c9a9ff;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(48px, 9vw, 90px);
+            letter-spacing: -4px;
+            font-weight: 900;
+        }
+
+        h1 span {
+            color: #b58aff;
+        }
+
+        .hero p {
+            color: #9995a5;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 25px auto 35px;
+            max-width: 550px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 27px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .primary {
+            background: #b58aff;
+            color: #100b18;
+            box-shadow: 0 0 30px #9b62e955;
+        }
+
+        .secondary {
+            border: 1px solid #38313f;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .features {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px 100px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature {
+            background: #14121b;
+            border: 1px solid #272230;
+            border-radius: 22px;
+            padding: 30px;
+        }
+
+        .feature h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .feature p {
+            color: #918b9b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .pricing {
+            text-align: center;
+            padding: 70px 20px 120px;
+        }
+
+        .pricing h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .pricing > p {
+            color: #918b9b;
+        }
+
+        .price-card {
+            max-width: 360px;
+            margin: 40px auto 0;
+            padding: 35px;
+            background: #15121d;
+            border: 1px solid #604184;
+            border-radius: 25px;
+        }
+
+        .price-card h3 {
+            color: #c7a5ff;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 38px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price-card p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            border-top: 1px solid #211c29;
+            padding: 30px;
+            text-align: center;
+            color: #716b7b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            header {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MORROW<span>.</span></div>
+    <nav>
+        <a href="#features">Возможности</a>
+        <a href="#pricing">Покупка</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="glow"></div>
+
+        <div class="hero-content">
+            <div class="tag">✦ THE NEXT GENERATION CLIENT</div>
+
+            <h1>MORROW<br><span>CLIENT</span></h1>
+
+            <p>
+                Новый взгляд на Minecraft.
+                Продуманный интерфейс, собственный стиль
+                и инструменты, созданные с вниманием к деталям.
+            </p>
+
+            <div class="buttons">
+                <a href="#pricing" class="btn primary">Приобрести</a>
+                <a href="#features" class="btn secondary">Подробнее</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="feature">
+            <h3>✦ Уникальный дизайн</h3>
+            <p>Собственный интерфейс и визуальный стиль Morrow.</p>
+        </div>
+
+        <div class="feature">
+            <h3>⚡ Производительность</h3>
+            <p>Внимание к оптимизации и плавности работы.</p>
+        </div>
+
+        <div class="feature">
+            <h3>◈ Обновления</h3>
+            <p>Развитие продукта и новые возможности.</p>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <h2>Get Morrow</h2>
+        <p>Выбери свой доступ к Morrow Client.</p>
+
+        <div class="price-card">
+            <h3>MORROW CLIENT</h3>
+            <div class="price">Coming Soon</div>
+            <p>
+                Полный доступ к возможностям клиента.
+                Подробности о тарифах появятся позже.
+            </p>
+            <a href="#" class="btn primary">Скоро</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 MORROW CLIENT. All rights reserved.
+</footer>
+
+</body>
+</html>
