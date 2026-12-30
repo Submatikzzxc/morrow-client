@@ -85,7 +85,7 @@ nav {
 nav a {
     color:#a9a1b6;
     font-size:13px;
-    transition:.2s;
+    transition:color .3s ease;
 }
 
 nav a:hover { color:white; }
@@ -102,7 +102,7 @@ nav a:hover { color:white; }
     border-radius:30px;
     font-size:12px;
     background:rgba(174,114,255,.08);
-    transition:.25s;
+    transition:all .3s cubic-bezier(.2,.8,.2,1);
     white-space:nowrap;
 }
 
@@ -209,7 +209,7 @@ nav a:hover { color:white; }
     border-radius:30px;
     font-size:13px;
     font-weight:700;
-    transition:.25s;
+    transition:all .3s cubic-bezier(.2,.8,.2,1);
     display:inline-block;
 }
 
@@ -248,7 +248,8 @@ nav a:hover { color:white; }
     overflow:hidden;
     box-shadow:0 20px 100px rgba(112,38,190,.2);
     transform:rotateY(-8deg) rotateX(3deg);
-    transition:.5s;
+    transition:transform .7s cubic-bezier(.2,.8,.2,1),
+               box-shadow .7s ease;
 }
 
 .client-window:hover {
@@ -295,7 +296,10 @@ nav a:hover { color:white; }
     color:#958ba7;
     font-size:11px;
     border-radius:12px;
-    transition:.25s;
+    transition:background .35s ease,
+               color .35s ease,
+               transform .35s cubic-bezier(.2,.8,.2,1),
+               box-shadow .35s ease;
     cursor:pointer;
     user-select:none;
 }
@@ -303,6 +307,7 @@ nav a:hover { color:white; }
 .side-item:hover {
     color:white;
     background:rgba(158,91,255,.1);
+    transform:translateX(3px);
 }
 
 .side-item.active {
@@ -311,10 +316,15 @@ nav a:hover { color:white; }
     box-shadow:inset 2px 0 var(--purple);
 }
 
+/* MODULE ANIMATION */
+
 .modules {
     display:flex;
     flex-direction:column;
     gap:11px;
+    position:relative;
+    min-width:0;
+    transition:height .4s cubic-bezier(.22,1,.36,1);
 }
 
 .module {
@@ -326,19 +336,17 @@ nav a:hover { color:white; }
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    transition:.25s;
-    animation:moduleEnter .3s ease both;
+    transition:background .35s ease,
+               border-color .35s ease,
+               transform .4s cubic-bezier(.22,1,.36,1),
+               opacity .35s ease;
+    will-change:transform,opacity;
 }
 
 .module:hover {
     background:#262033;
     border-color:rgba(174,114,255,.2);
-    transform:translateX(3px);
-}
-
-@keyframes moduleEnter {
-    from { opacity:0; transform:translateY(8px); }
-    to { opacity:1; transform:translateY(0); }
+    transform:translateX(4px);
 }
 
 .module-title {
@@ -352,6 +360,28 @@ nav a:hover { color:white; }
     margin-top:5px;
 }
 
+/* Плавное появление новых модулей */
+
+.module.entering {
+    opacity:0;
+    transform:translateY(14px) scale(.97);
+}
+
+.module.entered {
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+/* Плавное исчезновение старых модулей */
+
+.module.leaving {
+    opacity:0;
+    transform:translateY(-9px) scale(.97);
+    pointer-events:none;
+}
+
+/* TOGGLE */
+
 .toggle {
     width:37px;
     height:20px;
@@ -360,7 +390,8 @@ nav a:hover { color:white; }
     padding:3px;
     flex-shrink:0;
     cursor:pointer;
-    transition:.25s;
+    transition:background .4s ease,
+               box-shadow .4s ease;
 }
 
 .toggle::after {
@@ -370,7 +401,8 @@ nav a:hover { color:white; }
     width:14px;
     background:#aaa0b7;
     border-radius:50%;
-    transition:.25s cubic-bezier(.2,.8,.2,1);
+    transition:transform .4s cubic-bezier(.22,1,.36,1),
+               background .3s ease;
 }
 
 .toggle.on {
@@ -428,7 +460,9 @@ nav a:hover { color:white; }
     border-radius:22px;
     border:1px solid var(--border);
     background:linear-gradient(145deg,#171321,#0e0c14);
-    transition:.35s;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),
+               border-color .4s ease,
+               box-shadow .4s ease;
     position:relative;
     overflow:hidden;
 }
@@ -440,7 +474,7 @@ nav a:hover { color:white; }
     inset:0;
     background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(174,114,255,.13),transparent 55%);
     opacity:0;
-    transition:.3s;
+    transition:opacity .4s ease;
     pointer-events:none;
 }
 
@@ -490,7 +524,9 @@ nav a:hover { color:white; }
     background:#13101a;
     border:1px solid var(--border);
     border-radius:24px;
-    transition:.35s;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),
+               border-color .4s ease,
+               box-shadow .4s ease;
     position:relative;
     overflow:hidden;
 }
@@ -726,7 +762,7 @@ footer strong { color:white; }
                 </div>
 
                 <div class="modules" id="module-list">
-                    <div class="module">
+                    <div class="module entered">
                         <div>
                             <div class="module-title">Fullbright</div>
                             <div class="module-desc">Visual module</div>
@@ -734,7 +770,7 @@ footer strong { color:white; }
                         <div class="toggle on" role="switch" aria-checked="true" tabindex="0"></div>
                     </div>
 
-                    <div class="module">
+                    <div class="module entered">
                         <div>
                             <div class="module-title">Entity ESP</div>
                             <div class="module-desc">Visual module</div>
@@ -742,7 +778,7 @@ footer strong { color:white; }
                         <div class="toggle" role="switch" aria-checked="false" tabindex="0"></div>
                     </div>
 
-                    <div class="module">
+                    <div class="module entered">
                         <div>
                             <div class="module-title">Custom Crosshair</div>
                             <div class="module-desc">Visual module</div>
@@ -852,7 +888,7 @@ document.querySelectorAll('.reveal').forEach(el => {
     revealObserver.observe(el);
 });
 
-// Переключение категорий ClickGUI
+// Данные категорий ClickGUI
 const categories = {
     visuals: [
         ['Fullbright', 'Visual module', true],
@@ -881,52 +917,97 @@ const categories = {
 };
 
 const moduleList = document.getElementById('module-list');
+const categoryItems = document.querySelectorAll('.side-item');
 
-function renderModules(category) {
-    moduleList.innerHTML = '';
+let currentCategory = 'visuals';
+let switchingCategory = false;
+let switchTimeout;
 
-    categories[category].forEach((item, index) => {
-        const [name, description, enabled] = item;
+function createModule(item, index) {
+    const [name, description, enabled] = item;
 
-        const module = document.createElement('div');
-        module.className = 'module';
-        module.style.animationDelay = `${index * 45}ms`;
+    const module = document.createElement('div');
+    module.className = 'module entering';
+    module.style.transitionDelay = `${index * 45}ms`;
 
-        const info = document.createElement('div');
+    const info = document.createElement('div');
 
-        const title = document.createElement('div');
-        title.className = 'module-title';
-        title.textContent = name;
+    const title = document.createElement('div');
+    title.className = 'module-title';
+    title.textContent = name;
 
-        const desc = document.createElement('div');
-        desc.className = 'module-desc';
-        desc.textContent = description;
+    const desc = document.createElement('div');
+    desc.className = 'module-desc';
+    desc.textContent = description;
 
-        info.append(title, desc);
+    info.append(title, desc);
 
-        const toggle = document.createElement('div');
-        toggle.className = enabled ? 'toggle on' : 'toggle';
-        toggle.setAttribute('role', 'switch');
-        toggle.setAttribute('aria-checked', String(enabled));
-        toggle.setAttribute('tabindex', '0');
+    const toggle = document.createElement('div');
+    toggle.className = enabled ? 'toggle on' : 'toggle';
+    toggle.setAttribute('role', 'switch');
+    toggle.setAttribute('aria-checked', String(enabled));
+    toggle.setAttribute('tabindex', '0');
 
-        module.append(info, toggle);
-        moduleList.appendChild(module);
-    });
+    module.append(info, toggle);
+
+    return module;
 }
 
-document.querySelectorAll('.side-item').forEach(item => {
+function renderModules(category) {
+    clearTimeout(switchTimeout);
+    switchingCategory = true;
+
+    const oldModules = [...moduleList.children];
+
+    // Сначала мягко убираем старые модули
+    oldModules.forEach((module, index) => {
+        module.style.transitionDelay = `${index * 20}ms`;
+        module.classList.remove('entered');
+        module.classList.add('leaving');
+    });
+
+    // После завершения исчезновения добавляем новую категорию
+    switchTimeout = setTimeout(() => {
+        moduleList.innerHTML = '';
+
+        categories[category].forEach((item, index) => {
+            const module = createModule(item, index);
+            moduleList.appendChild(module);
+        });
+
+        // Даём браузеру зафиксировать начальное состояние
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                [...moduleList.children].forEach(module => {
+                    module.classList.remove('entering');
+                    module.classList.add('entered');
+                });
+                switchingCategory = false;
+            });
+        });
+    }, 230);
+}
+
+// Переключение категорий
+categoryItems.forEach(item => {
     item.addEventListener('click', () => {
+        const category = item.dataset.category;
+
+        if (category === currentCategory) return;
+
+        currentCategory = category;
+
         document.querySelector('.side-item.active')?.classList.remove('active');
         item.classList.add('active');
-        renderModules(item.dataset.category);
+
+        renderModules(category);
     });
 });
 
 // Переключатели модулей
 function toggleModule(toggle) {
-    toggle.classList.toggle('on');
-    toggle.setAttribute('aria-checked', String(toggle.classList.contains('on')));
+    const enabled = toggle.classList.toggle('on');
+    toggle.setAttribute('aria-checked', String(enabled));
 }
 
 moduleList.addEventListener('click', event => {
