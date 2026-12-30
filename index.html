@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Morrow Client — Beyond the ordinary</title>
-<meta name="description" content="Morrow Client — premium Minecraft client.">
+<meta name="description" content="Morrow Client — Beyond the ordinary.">
 <meta name="theme-color" content="#08070d">
 
 <style>
@@ -14,23 +14,17 @@
 :root {
     --bg:#08070d;
     --panel:#13101a;
+    --panel2:#191421;
     --purple:#ae72ff;
     --purple2:#8538e8;
     --text:#f7f3ff;
     --muted:#9991a8;
-    --border:rgba(190,140,255,.13);
+    --border:rgba(190,140,255,.14);
     --green:#72d99b;
     --red:#ff9da9;
 }
 
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
-}
-
-html { scroll-padding-top:100px; }
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
 
 body {
     background:var(--bg);
@@ -40,22 +34,19 @@ body {
 }
 
 body.modal-open { overflow:hidden; }
-
 a { color:inherit; text-decoration:none; }
 button,input { font:inherit; }
 button { cursor:pointer; }
 
 .background-glow {
     position:fixed;
-    width:600px;
-    height:600px;
+    width:600px;height:600px;
     background:#7025c9;
     filter:blur(190px);
-    opacity:.12;
+    opacity:.13;
     pointer-events:none;
     z-index:-1;
-    top:-200px;
-    left:35%;
+    top:-200px;left:35%;
     animation:glowMove 12s ease-in-out infinite alternate;
 }
 
@@ -63,8 +54,6 @@ button { cursor:pointer; }
     from { transform:translate(-40px,-20px); }
     to { transform:translate(60px,70px); }
 }
-
-/* HEADER */
 
 header {
     min-height:82px;
@@ -74,39 +63,21 @@ header {
     justify-content:space-between;
     gap:20px;
     border-bottom:1px solid rgba(255,255,255,.045);
-    background:rgba(8,7,13,.8);
+    background:rgba(8,7,13,.82);
     backdrop-filter:blur(20px);
     position:sticky;
     top:0;
     z-index:100;
 }
 
-.logo {
-    font-size:22px;
-    font-weight:900;
-    letter-spacing:2px;
-}
-
+.logo { font-size:22px;font-weight:900;letter-spacing:2px; }
 .logo span,.auth-logo span { color:var(--purple); }
 
-nav {
-    display:flex;
-    gap:30px;
-}
-
-nav a {
-    color:#a9a1b6;
-    font-size:13px;
-    transition:color .3s;
-}
-
+nav { display:flex;gap:30px; }
+nav a { color:#a9a1b6;font-size:13px;transition:.3s; }
 nav a:hover { color:white; }
 
-.header-links {
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
+.header-links { display:flex;align-items:center;gap:10px; }
 
 .header-button {
     padding:12px 19px;
@@ -114,7 +85,7 @@ nav a:hover { color:white; }
     border-radius:30px;
     font-size:12px;
     background:rgba(174,114,255,.08);
-    transition:all .35s cubic-bezier(.2,.8,.2,1);
+    transition:.3s;
     white-space:nowrap;
     color:white;
 }
@@ -125,10 +96,7 @@ nav a:hover { color:white; }
     transform:translateY(-2px);
 }
 
-.telegram-button {
-    color:#aaa1b5;
-    background:rgba(255,255,255,.025);
-}
+.telegram-button { color:#aaa1b5;background:rgba(255,255,255,.025); }
 
 .account-button {
     background:linear-gradient(110deg,#bd83ff,#8838ed);
@@ -155,21 +123,19 @@ nav a:hover { color:white; }
 .hero::before {
     content:"";
     position:absolute;
-    width:450px;
-    height:450px;
+    width:450px;height:450px;
     background:var(--purple2);
     filter:blur(180px);
     opacity:.15;
-    right:15%;
-    top:10%;
+    right:15%;top:10%;
     z-index:-1;
 }
 
 .hero-content { animation:heroEnter .9s ease both; }
 
 @keyframes heroEnter {
-    from { opacity:0; transform:translateY(30px); }
-    to { opacity:1; transform:translateY(0); }
+    from { opacity:0;transform:translateY(30px); }
+    to { opacity:1;transform:translateY(0); }
 }
 
 .tag {
@@ -186,8 +152,7 @@ nav a:hover { color:white; }
 }
 
 .dot {
-    width:7px;
-    height:7px;
+    width:7px;height:7px;
     background:var(--purple);
     border-radius:50%;
     box-shadow:0 0 12px var(--purple);
@@ -219,18 +184,14 @@ nav a:hover { color:white; }
     margin:28px 0 35px;
 }
 
-.buttons {
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-}
+.buttons { display:flex;gap:14px;flex-wrap:wrap; }
 
 .btn {
     padding:16px 25px;
     border-radius:30px;
     font-size:13px;
     font-weight:700;
-    transition:all .35s cubic-bezier(.2,.8,.2,1);
+    transition:.35s;
     display:inline-block;
 }
 
@@ -240,26 +201,20 @@ nav a:hover { color:white; }
     box-shadow:0 0 30px rgba(156,80,255,.2);
 }
 
-.btn-secondary {
-    border:1px solid var(--border);
-    color:white;
-}
+.btn-secondary { border:1px solid var(--border);color:white; }
 
 .btn:hover {
     transform:translateY(-4px);
     box-shadow:0 10px 35px rgba(156,80,255,.25);
 }
 
-/* CLICK GUI PREVIEW */
+/* CLICKGUI */
 
-.preview-wrap {
-    perspective:1400px;
-    animation:previewEnter 1s .15s ease both;
-}
+.preview-wrap { perspective:1400px;animation:previewEnter 1s .15s ease both; }
 
 @keyframes previewEnter {
-    from { opacity:0; transform:translateY(35px) scale(.97); }
-    to { opacity:1; transform:translateY(0) scale(1); }
+    from { opacity:0;transform:translateY(35px) scale(.97); }
+    to { opacity:1;transform:translateY(0) scale(1); }
 }
 
 .client-window {
@@ -269,9 +224,7 @@ nav a:hover { color:white; }
     overflow:hidden;
     box-shadow:0 20px 100px rgba(112,38,190,.2);
     transform:rotateY(-8deg) rotateX(3deg);
-    transition:transform 1.1s cubic-bezier(.16,1,.3,1),
-               box-shadow 1.1s cubic-bezier(.16,1,.3,1),
-               border-color .8s ease;
+    transition:transform 1.1s cubic-bezier(.16,1,.3,1),box-shadow 1.1s,border-color .8s;
 }
 
 .client-window:hover {
@@ -281,778 +234,452 @@ nav a:hover { color:white; }
 }
 
 .client-header {
-    height:58px;
-    padding:0 23px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+    height:58px;padding:0 23px;
+    display:flex;align-items:center;justify-content:space-between;
     border-bottom:1px solid var(--border);
 }
 
-.client-name {
-    font-weight:900;
-    letter-spacing:1px;
-    color:#c99cff;
-}
-
-.client-version {
-    color:var(--muted);
-    font-size:11px;
-}
+.client-name { font-weight:900;letter-spacing:1px;color:#c99cff; }
+.client-version { color:var(--muted);font-size:11px; }
 
 .client-body {
     display:grid;
     grid-template-columns:125px 1fr;
     min-height:285px;
-    padding:16px;
-    gap:15px;
+    padding:16px;gap:15px;
 }
 
-.sidebar {
-    display:flex;
-    flex-direction:column;
-    gap:9px;
-}
+.sidebar { display:flex;flex-direction:column;gap:9px; }
 
 .side-item {
-    padding:12px 10px;
-    color:#958ba7;
-    font-size:11px;
-    border-radius:12px;
-    transition:all .45s cubic-bezier(.16,1,.3,1);
-    cursor:pointer;
-    user-select:none;
+    padding:12px 10px;color:#958ba7;font-size:11px;
+    border-radius:12px;transition:.4s;cursor:pointer;user-select:none;
 }
 
-.side-item:hover {
-    color:white;
-    background:rgba(158,91,255,.1);
-    transform:translateX(3px);
-}
+.side-item:hover { color:white;background:rgba(158,91,255,.1);transform:translateX(3px); }
+.side-item.active { color:#d8b9ff;background:rgba(158,91,255,.2);box-shadow:inset 2px 0 var(--purple); }
 
-.side-item.active {
-    color:#d8b9ff;
-    background:rgba(158,91,255,.2);
-    box-shadow:inset 2px 0 var(--purple);
-}
-
-.modules {
-    display:flex;
-    flex-direction:column;
-    gap:11px;
-    min-width:0;
-}
+.modules { display:flex;flex-direction:column;gap:11px;min-width:0; }
 
 .module {
-    background:#1d1928;
-    border:1px solid rgba(255,255,255,.025);
-    border-radius:16px;
-    padding:15px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    transition:all .5s cubic-bezier(.16,1,.3,1);
+    background:#1d1928;border:1px solid rgba(255,255,255,.025);
+    border-radius:16px;padding:15px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    transition:.5s cubic-bezier(.16,1,.3,1);
 }
 
-.module:hover {
-    background:#262033;
-    border-color:rgba(174,114,255,.25);
-    transform:translateX(4px);
-}
+.module:hover { background:#262033;border-color:rgba(174,114,255,.25);transform:translateX(4px); }
+.module-title { font-size:12px;font-weight:700; }
+.module-desc { color:#82788f;font-size:10px;margin-top:5px; }
 
-.module-title { font-size:12px; font-weight:700; }
-.module-desc { color:#82788f; font-size:10px; margin-top:5px; }
-
-.module.entering { opacity:0; transform:translateY(14px) scale(.97); }
-.module.entered { opacity:1; transform:translateY(0) scale(1); }
-.module.leaving { opacity:0; transform:translateY(-9px) scale(.97); }
+.module.entering { opacity:0;transform:translateY(14px) scale(.97); }
+.module.entered { opacity:1;transform:translateY(0) scale(1); }
+.module.leaving { opacity:0;transform:translateY(-9px) scale(.97); }
 
 .toggle {
-    width:37px;
-    height:20px;
-    border-radius:20px;
-    background:#41374e;
-    padding:3px;
-    flex-shrink:0;
-    cursor:pointer;
-    position:relative;
-    transition:all .55s cubic-bezier(.16,1,.3,1);
+    width:37px;height:20px;border-radius:20px;background:#41374e;padding:3px;
+    flex-shrink:0;cursor:pointer;position:relative;transition:.55s;
 }
 
 .toggle::after {
-    content:"";
-    position:absolute;
-    top:3px;
-    left:3px;
-    height:14px;
-    width:14px;
-    background:#aaa0b7;
-    border-radius:50%;
-    transition:all .65s cubic-bezier(.16,1,.3,1);
+    content:"";position:absolute;top:3px;left:3px;
+    height:14px;width:14px;background:#aaa0b7;border-radius:50%;transition:.65s;
 }
 
 .toggle:active { transform:scale(.94); }
-.toggle.on { background:#a35af4; box-shadow:0 0 13px rgba(163,90,244,.35); }
-.toggle.on::after { transform:translateX(17px); background:white; }
+.toggle.on { background:#a35af4;box-shadow:0 0 13px rgba(163,90,244,.35); }
+.toggle.on::after { transform:translateX(17px);background:white; }
 
 /* SECTIONS */
 
 .section { padding:90px 7%; }
 
-.section-heading {
-    text-align:center;
-    margin-bottom:45px;
-}
-
-.section-heading small {
-    color:var(--purple);
-    letter-spacing:3px;
-    font-size:10px;
-    font-weight:800;
-}
-
-.section-heading h2 {
-    font-size:clamp(30px,4vw,45px);
-    margin:15px 0;
-    letter-spacing:-1.5px;
-}
-
-.section-heading p { color:var(--muted); font-size:14px; }
-
-/* FEATURES */
+.section-heading { text-align:center;margin-bottom:45px; }
+.section-heading small { color:var(--purple);letter-spacing:3px;font-size:10px;font-weight:800; }
+.section-heading h2 { font-size:clamp(30px,4vw,45px);margin:15px 0;letter-spacing:-1.5px; }
+.section-heading p { color:var(--muted);font-size:14px; }
 
 .features {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:17px;
-    max-width:1150px;
-    margin:auto;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:17px;max-width:1150px;margin:auto;
 }
 
 .feature-card {
-    padding:30px;
-    min-height:185px;
-    border-radius:22px;
+    padding:30px;min-height:185px;border-radius:22px;
     border:1px solid var(--border);
     background:linear-gradient(145deg,#171321,#0e0c14);
-    transition:all .4s cubic-bezier(.2,.8,.2,1);
-    position:relative;
-    overflow:hidden;
+    transition:.4s;position:relative;overflow:hidden;
 }
 
 .feature-card::before,.price-card::before {
-    content:"";
-    position:absolute;
-    inset:0;
+    content:"";position:absolute;inset:0;
     background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(174,114,255,.13),transparent 55%);
-    opacity:0;
-    transition:opacity .3s;
-    pointer-events:none;
+    opacity:0;transition:opacity .3s;pointer-events:none;
 }
 
 .feature-card:hover::before,.price-card:hover::before { opacity:1; }
-
-.feature-card:hover {
-    transform:translateY(-7px);
-    border-color:rgba(174,114,255,.5);
-    box-shadow:0 15px 45px rgba(112,38,190,.12);
-}
-
-.feature-icon { font-size:25px; color:var(--purple); margin-bottom:23px; }
-.feature-card h3 { font-size:16px; margin-bottom:12px; }
-.feature-card p { color:var(--muted); line-height:1.7; font-size:12px; }
+.feature-card:hover { transform:translateY(-7px);border-color:rgba(174,114,255,.5); }
+.feature-icon { font-size:25px;color:var(--purple);margin-bottom:23px; }
+.feature-card h3 { font-size:16px;margin-bottom:12px; }
+.feature-card p { color:var(--muted);line-height:1.7;font-size:12px; }
 
 /* CHANGELOG */
 
-.changelog {
-    padding:100px 7%;
-    position:relative;
-    overflow:hidden;
-}
-
-.changelog::before {
-    content:"";
-    position:absolute;
-    width:500px;
-    height:500px;
-    background:#792bd0;
-    filter:blur(190px);
-    opacity:.09;
-    left:50%;
-    top:15%;
-    transform:translateX(-50%);
-    pointer-events:none;
-    z-index:-1;
-}
-
-.changelog-container { max-width:900px; margin:0 auto; }
+.changelog { padding:100px 7%;position:relative;overflow:hidden; }
+.changelog-container { max-width:900px;margin:0 auto; }
 
 .changelog-card {
-    position:relative;
-    padding:35px;
-    border:1px solid rgba(174,114,255,.22);
-    border-radius:25px;
-    background:linear-gradient(145deg,rgba(30,22,43,.94),rgba(13,11,19,.96));
-    box-shadow:0 20px 80px rgba(112,38,190,.1);
-    overflow:hidden;
-    transition:all .6s cubic-bezier(.16,1,.3,1);
+    padding:35px;border:1px solid rgba(174,114,255,.22);
+    border-radius:25px;background:linear-gradient(145deg,rgba(30,22,43,.94),rgba(13,11,19,.96));
+    box-shadow:0 20px 80px rgba(112,38,190,.1);transition:.6s;
 }
 
-.changelog-card::before {
-    content:"";
-    position:absolute;
-    width:300px;
-    height:300px;
-    right:-120px;
-    top:-170px;
-    background:var(--purple2);
-    filter:blur(110px);
-    opacity:.16;
-    pointer-events:none;
-}
+.changelog-card:hover { transform:translateY(-5px);border-color:rgba(174,114,255,.45); }
 
-.changelog-card:hover {
-    transform:translateY(-5px);
-    border-color:rgba(174,114,255,.45);
-    box-shadow:0 25px 90px rgba(112,38,190,.18);
-}
-
-.changelog-top {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    flex-wrap:wrap;
-    position:relative;
-}
-
-.version-info { display:flex; align-items:center; gap:13px; }
-.version-number { font-size:27px; font-weight:900; letter-spacing:-1px; }
-
-.latest-badge {
-    padding:7px 12px;
-    border-radius:20px;
-    background:rgba(174,114,255,.13);
-    border:1px solid rgba(174,114,255,.25);
-    color:#d4b4ff;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1px;
-}
-
-.changelog-date { color:var(--muted); font-size:12px; }
-.changelog-divider { height:1px; background:linear-gradient(90deg,rgba(174,114,255,.3),rgba(255,255,255,.04)); margin:25px 0; }
-
-.changelog-description {
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.8;
-    margin-bottom:25px;
-    position:relative;
-}
-
-.changelog-list { display:grid; gap:17px; position:relative; }
-.change-item { display:flex; align-items:flex-start; gap:13px; }
-
-.change-icon {
-    width:27px;
-    height:27px;
-    flex-shrink:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:9px;
-    background:rgba(174,114,255,.12);
-    color:#c99cff;
-    font-size:13px;
-}
-
-.change-text strong { display:block; font-size:13px; margin-bottom:5px; }
-.change-text span { display:block; color:var(--muted); font-size:11px; line-height:1.6; }
-
-.changelog-footer {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-top:30px;
-    padding-top:20px;
-    border-top:1px solid rgba(255,255,255,.06);
-    color:#82788f;
-    font-size:10px;
-    position:relative;
-}
-
-.changelog-status { display:flex; align-items:center; gap:8px; }
-.status-dot { width:7px; height:7px; border-radius:50%; background:#a35af4; box-shadow:0 0 10px rgba(163,90,244,.7); }
+.changelog-top { display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap; }
+.version-info { display:flex;align-items:center;gap:13px; }
+.version-number { font-size:27px;font-weight:900; }
+.latest-badge { padding:7px 12px;border-radius:20px;background:rgba(174,114,255,.13);border:1px solid rgba(174,114,255,.25);color:#d4b4ff;font-size:10px;font-weight:800; }
+.changelog-date { color:var(--muted);font-size:12px; }
+.changelog-divider { height:1px;background:linear-gradient(90deg,rgba(174,114,255,.3),rgba(255,255,255,.04));margin:25px 0; }
+.changelog-description { color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:25px; }
+.changelog-list { display:grid;gap:17px; }
+.change-item { display:flex;align-items:flex-start;gap:13px; }
+.change-icon { width:27px;height:27px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(174,114,255,.12);color:#c99cff; }
+.change-text strong { display:block;font-size:13px;margin-bottom:5px; }
+.change-text span { display:block;color:var(--muted);font-size:11px;line-height:1.6; }
+.changelog-footer { display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);color:#82788f;font-size:10px; }
+.changelog-status { display:flex;align-items:center;gap:8px; }
+.status-dot { width:7px;height:7px;border-radius:50%;background:#a35af4;box-shadow:0 0 10px rgba(163,90,244,.7); }
 
 /* PRICING */
 
-.pricing {
-    padding:100px 7%;
-    background:radial-gradient(ellipse at center,rgba(115,53,183,.1),transparent 65%);
-}
-
-.pricing-grid {
-    max-width:1100px;
-    margin:45px auto 0;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:18px;
-}
+.pricing { padding:100px 7%;background:radial-gradient(ellipse at center,rgba(115,53,183,.1),transparent 65%); }
+.pricing-grid { max-width:1100px;margin:45px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px; }
 
 .price-card {
-    padding:32px;
-    background:#13101a;
-    border:1px solid var(--border);
-    border-radius:24px;
-    transition:all .4s cubic-bezier(.2,.8,.2,1);
-    position:relative;
-    overflow:hidden;
+    padding:32px;background:#13101a;border:1px solid var(--border);
+    border-radius:24px;transition:.4s;position:relative;overflow:hidden;
 }
 
-.price-card:hover {
-    transform:translateY(-8px);
-    border-color:var(--purple);
-    box-shadow:0 18px 55px rgba(112,38,190,.17);
-}
-
-.price-card.popular {
-    border-color:#a45bff;
-    background:linear-gradient(150deg,#21152f,#120e19);
-    box-shadow:0 0 50px rgba(147,67,226,.1);
-}
-
+.price-card:hover { transform:translateY(-8px);border-color:var(--purple); }
+.price-card.popular { border-color:#a45bff;background:linear-gradient(150deg,#21152f,#120e19); }
 .price-card h3 { font-size:21px; }
-.price-card .subtitle { color:var(--muted); font-size:12px; margin-top:10px; }
-
-.price {
-    font-size:39px;
-    font-weight:900;
-    letter-spacing:-2px;
-    margin:30px 0;
-    color:#d0adff;
-}
-
-.price-card ul {
-    list-style:none;
-    display:grid;
-    gap:15px;
-    margin-bottom:30px;
-    color:#c4bdce;
-    font-size:12px;
-}
-
-.price-card li::before { content:"✓"; color:var(--purple); margin-right:10px; }
-
-.price-card .btn {
-    display:block;
-    text-align:center;
-    border:1px solid var(--border);
-    position:relative;
-    z-index:1;
-}
-
+.price-card .subtitle { color:var(--muted);font-size:12px;margin-top:10px; }
+.price { font-size:39px;font-weight:900;margin:30px 0;color:#d0adff; }
+.price-card ul { list-style:none;display:grid;gap:15px;margin-bottom:30px;color:#c4bdce;font-size:12px; }
+.price-card li::before { content:"✓";color:var(--purple);margin-right:10px; }
+.price-card .btn { display:block;text-align:center;border:1px solid var(--border);position:relative;z-index:1; }
 .price-card .btn-primary { border:none; }
-
-.popular-label {
-    position:absolute;
-    top:13px;
-    right:23px;
-    background:linear-gradient(110deg,#bd83ff,#8838ed);
-    color:#140b20;
-    padding:7px 14px;
-    border-radius:20px;
-    font-size:10px;
-    font-weight:800;
-}
+.popular-label { position:absolute;top:13px;right:23px;background:linear-gradient(110deg,#bd83ff,#8838ed);color:#140b20;padding:7px 14px;border-radius:20px;font-size:10px;font-weight:800; }
 
 /* REVEAL */
 
-.reveal {
-    opacity:0;
-    transform:translateY(30px);
-    transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal { opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s; }
+.reveal.visible { opacity:1;transform:translateY(0); }
 
 /* FOOTER */
 
 footer {
-    border-top:1px solid var(--border);
-    padding:35px 7%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    color:#797184;
-    font-size:11px;
+    border-top:1px solid var(--border);padding:35px 7%;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    color:#797184;font-size:11px;
 }
-
 footer strong { color:white; }
 
-/* AUTH MODAL */
+/* MODAL */
 
 .auth-overlay {
-    position:fixed;
-    inset:0;
-    z-index:1000;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    background:rgba(3,2,7,.78);
-    backdrop-filter:blur(14px);
-    opacity:0;
-    visibility:hidden;
-    transition:opacity .35s ease,visibility .35s ease;
-    overflow-y:auto;
+    position:fixed;inset:0;z-index:1000;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(3,2,7,.82);backdrop-filter:blur(14px);
+    opacity:0;visibility:hidden;transition:.35s;overflow-y:auto;
 }
 
-.auth-overlay.open { opacity:1; visibility:visible; }
+.auth-overlay.open { opacity:1;visibility:visible; }
 
 .auth-modal {
-    width:100%;
-    max-width:460px;
-    padding:36px;
-    position:relative;
-    border-radius:25px;
-    border:1px solid rgba(174,114,255,.3);
+    width:100%;max-width:460px;padding:36px;position:relative;
+    border-radius:25px;border:1px solid rgba(174,114,255,.3);
     background:linear-gradient(145deg,#1b1526,#0d0b13);
     box-shadow:0 25px 100px rgba(112,38,190,.25);
-    transform:translateY(25px) scale(.97);
-    opacity:0;
-    transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s ease;
+    transform:translateY(25px) scale(.97);opacity:0;
+    transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s;
     margin:auto;
 }
 
-.auth-overlay.open .auth-modal { transform:translateY(0) scale(1); opacity:1; }
+.auth-modal.dashboard-mode { max-width:850px; }
+
+.auth-overlay.open .auth-modal { transform:translateY(0) scale(1);opacity:1; }
 
 .auth-close {
-    position:absolute;
-    top:17px;
-    right:19px;
-    border:0;
-    background:transparent;
-    color:#9b91a8;
-    font-size:25px;
-    transition:color .25s,transform .25s;
+    position:absolute;top:17px;right:19px;
+    border:0;background:transparent;color:#9b91a8;font-size:25px;z-index:5;transition:.25s;
 }
 
-.auth-close:hover { color:white; transform:rotate(90deg); }
+.auth-close:hover { color:white;transform:rotate(90deg); }
 
-.auth-logo {
-    text-align:center;
-    font-weight:900;
-    letter-spacing:3px;
-    font-size:21px;
-    margin-bottom:10px;
-}
+.auth-logo { text-align:center;font-weight:900;letter-spacing:3px;font-size:21px;margin-bottom:10px; }
+.auth-subtitle { color:var(--muted);text-align:center;font-size:12px;margin-bottom:26px; }
 
-.auth-subtitle { color:var(--muted); text-align:center; font-size:12px; margin-bottom:26px; }
+.auth-tabs { display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border-radius:14px;background:#100d17;margin-bottom:24px; }
+.auth-tab { border:0;padding:12px;border-radius:10px;background:transparent;color:#92889f;font-size:12px;font-weight:700;transition:.3s; }
+.auth-tab.active { background:rgba(174,114,255,.17);color:#e1c9ff;box-shadow:inset 0 0 0 1px rgba(174,114,255,.18); }
 
-.auth-tabs {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:7px;
-    padding:5px;
-    border-radius:14px;
-    background:#100d17;
-    margin-bottom:24px;
-}
-
-.auth-tab {
-    border:0;
-    padding:12px;
-    border-radius:10px;
-    background:transparent;
-    color:#92889f;
-    font-size:12px;
-    font-weight:700;
-    transition:all .3s ease;
-}
-
-.auth-tab.active {
-    background:rgba(174,114,255,.17);
-    color:#e1c9ff;
-    box-shadow:inset 0 0 0 1px rgba(174,114,255,.18);
-}
-
-.auth-form { display:none; animation:formEnter .35s ease both; }
+.auth-form { display:none;animation:formEnter .35s ease both; }
 .auth-form.active { display:block; }
 
 @keyframes formEnter {
-    from { opacity:0; transform:translateY(8px); }
-    to { opacity:1; transform:translateY(0); }
+    from { opacity:0;transform:translateY(8px); }
+    to { opacity:1;transform:translateY(0); }
 }
 
-.auth-label {
-    display:block;
-    color:#c9bfd4;
-    font-size:11px;
-    font-weight:600;
-    margin:0 0 9px 2px;
-}
-
+.auth-label { display:block;color:#c9bfd4;font-size:11px;font-weight:600;margin:0 0 9px 2px; }
 .auth-field { margin-bottom:17px; }
 
 .auth-input {
-    width:100%;
-    padding:15px 16px;
-    border-radius:12px;
-    border:1px solid rgba(190,140,255,.14);
-    outline:none;
-    background:#100d17;
-    color:white;
-    font-size:13px;
-    transition:border-color .3s,box-shadow .3s,background .3s;
+    width:100%;padding:15px 16px;border-radius:12px;
+    border:1px solid rgba(190,140,255,.14);outline:none;
+    background:#100d17;color:white;font-size:13px;transition:.3s;
 }
 
 .auth-input::placeholder { color:#665e70; }
-
-.auth-input:focus {
-    border-color:var(--purple);
-    box-shadow:0 0 0 3px rgba(174,114,255,.1);
-    background:#151020;
-}
+.auth-input:focus { border-color:var(--purple);box-shadow:0 0 0 3px rgba(174,114,255,.1);background:#151020; }
 
 .auth-submit {
-    width:100%;
-    padding:15px;
-    border:0;
-    border-radius:13px;
+    width:100%;padding:15px;border:0;border-radius:13px;
     background:linear-gradient(110deg,#bd83ff,#8838ed);
-    color:#12091d;
-    font-weight:900;
-    font-size:13px;
-    margin-top:5px;
-    box-shadow:0 8px 25px rgba(156,80,255,.16);
-    transition:transform .3s,box-shadow .3s,opacity .3s;
+    color:#12091d;font-weight:900;font-size:13px;margin-top:5px;
+    box-shadow:0 8px 25px rgba(156,80,255,.16);transition:.3s;
 }
 
-.auth-submit:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(156,80,255,.3); }
-.auth-submit:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+.auth-submit:hover { transform:translateY(-2px);box-shadow:0 12px 32px rgba(156,80,255,.3); }
+.auth-submit:disabled { opacity:.55;cursor:not-allowed;transform:none; }
 
-.auth-message {
-    display:none;
-    padding:13px 14px;
-    border-radius:12px;
-    font-size:11px;
-    line-height:1.6;
-    margin-bottom:17px;
-    overflow-wrap:anywhere;
+.auth-message,.account-message {
+    display:none;padding:13px 14px;border-radius:12px;
+    font-size:11px;line-height:1.6;margin-bottom:17px;overflow-wrap:anywhere;
 }
 
-.auth-message.show { display:block; }
-.auth-message.success { color:#c6f4d5; background:rgba(47,170,99,.1); border:1px solid rgba(47,170,99,.25); }
-.auth-message.error { color:#ffc6ce; background:rgba(220,70,90,.1); border:1px solid rgba(220,70,90,.22); }
+.auth-message.show,.account-message.show { display:block; }
+.auth-message.success,.account-message.success { color:#c6f4d5;background:rgba(47,170,99,.1);border:1px solid rgba(47,170,99,.25); }
+.auth-message.error,.account-message.error { color:#ffc6ce;background:rgba(220,70,90,.1);border:1px solid rgba(220,70,90,.22); }
+.auth-note { color:#766d80;font-size:10px;line-height:1.6;text-align:center;margin-top:17px; }
 
-.auth-note { color:#766d80; font-size:10px; line-height:1.6; text-align:center; margin-top:17px; }
-
-/* ACCOUNT DASHBOARD */
+/* DASHBOARD */
 
 .account-panel { display:none; }
-.account-panel.active { display:block; animation:formEnter .4s ease both; }
+.account-panel.active { display:block;animation:formEnter .4s ease both; }
 
-.account-cover {
-    height:100px;
-    margin:-36px -36px 0;
-    border-radius:24px 24px 0 0;
-    background:
-        radial-gradient(ellipse at 50% 120%,rgba(191,133,255,.5),transparent 65%),
-        linear-gradient(120deg,#251438,#120d1c 65%,#251438);
-    border-bottom:1px solid rgba(174,114,255,.15);
-    position:relative;
-    overflow:hidden;
+.dashboard-header {
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;padding:3px 0 24px;border-bottom:1px solid rgba(255,255,255,.07);
 }
 
-.account-cover::after {
-    content:"MORROW";
-    position:absolute;
-    right:18px;
-    top:18px;
-    font-size:10px;
-    letter-spacing:4px;
-    font-weight:900;
-    color:rgba(255,255,255,.16);
+.dashboard-title { font-size:21px;font-weight:900;letter-spacing:-.7px; }
+.dashboard-caption { color:var(--muted);font-size:11px;margin-top:6px; }
+.dashboard-label { color:#c99cff;font-size:10px;letter-spacing:2px;font-weight:800; }
+
+.dashboard-layout {
+    display:grid;grid-template-columns:190px 1fr;
+    gap:23px;padding-top:23px;min-height:400px;
 }
 
-.account-profile { text-align:center; margin-top:-43px; position:relative; }
+.dashboard-nav { display:flex;flex-direction:column;gap:7px; }
+
+.dashboard-nav button {
+    display:flex;align-items:center;gap:11px;
+    width:100%;padding:14px 13px;border-radius:12px;
+    border:1px solid transparent;background:transparent;
+    color:#92889f;text-align:left;font-size:12px;font-weight:700;transition:.3s;
+}
+
+.dashboard-nav button:hover { color:white;background:rgba(174,114,255,.07); }
+.dashboard-nav button.active { color:#e1c9ff;background:rgba(174,114,255,.14);border-color:rgba(174,114,255,.16); }
+.nav-icon { width:20px;text-align:center;color:var(--purple);font-size:15px; }
+
+.dashboard-content { min-width:0; }
+
+.dashboard-section { display:none;animation:formEnter .3s ease both; }
+.dashboard-section.active { display:block; }
+
+.panel-heading { font-size:17px;font-weight:800;margin-bottom:6px; }
+.panel-description { color:var(--muted);font-size:11px;line-height:1.6;margin-bottom:20px; }
+
+.profile-card {
+    padding:22px;border:1px solid var(--border);border-radius:18px;
+    background:linear-gradient(135deg,rgba(174,114,255,.11),rgba(255,255,255,.018));
+    display:flex;align-items:center;gap:17px;margin-bottom:17px;
+}
 
 .account-avatar {
-    width:82px;
-    height:82px;
-    border:5px solid #171121;
-    border-radius:25px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    width:65px;height:65px;flex-shrink:0;border-radius:20px;
+    display:flex;align-items:center;justify-content:center;
     background:linear-gradient(145deg,#bd83ff,#8838ed);
-    color:#160d21;
-    font-size:29px;
-    font-weight:900;
-    margin:0 auto 14px;
+    color:#160d21;font-size:25px;font-weight:900;
     box-shadow:0 8px 30px rgba(156,80,255,.25);
 }
 
-.account-nickname {
-    font-size:23px;
-    font-weight:900;
-    letter-spacing:-.7px;
-    overflow-wrap:anywhere;
+.account-nickname { font-size:19px;font-weight:900;overflow-wrap:anywhere; }
+.account-email { color:var(--muted);font-size:11px;margin-top:6px;overflow-wrap:anywhere; }
+
+.info-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+
+.info-card {
+    padding:17px;border:1px solid var(--border);border-radius:15px;
+    background:rgba(255,255,255,.025);min-width:0;
 }
 
-.account-email {
-    text-align:center;
-    color:var(--muted);
-    font-size:12px;
-    margin-top:7px;
-    margin-bottom:21px;
-    overflow-wrap:anywhere;
+.info-label { color:var(--muted);font-size:10px;margin-bottom:9px; }
+.info-value { font-size:13px;font-weight:800;overflow-wrap:anywhere; }
+.info-sub { color:#82788f;font-size:10px;margin-top:6px; }
+
+.status-pill {
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid rgba(230,173,88,.22);
+    background:rgba(230,173,88,.08);color:#e6bd7d;
+    border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800;
 }
 
-.account-status-card {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:15px;
-    border:1px solid var(--border);
-    border-radius:15px;
-    background:rgba(255,255,255,.025);
-    margin-bottom:18px;
+.status-pill::before { content:"";width:6px;height:6px;border-radius:50%;background:#e6ad58; }
+
+.status-pill.verified {
+    color:#a6e8bd;border-color:rgba(114,217,155,.22);background:rgba(114,217,155,.08);
+}
+.status-pill.verified::before { background:var(--green); }
+
+.license-card {
+    padding:25px;border:1px solid var(--border);border-radius:18px;
+    background:linear-gradient(145deg,#1a1424,#100d16);position:relative;overflow:hidden;
 }
 
-.account-status-left { display:flex; align-items:center; gap:11px; }
-
-.account-status-icon {
-    width:36px;
-    height:36px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:11px;
-    background:rgba(174,114,255,.12);
-    color:#d0adff;
-    font-size:16px;
+.license-card::after {
+    content:"";position:absolute;width:180px;height:180px;
+    background:var(--purple2);filter:blur(100px);opacity:.16;right:-50px;top:-80px;
 }
 
-.account-status-label { color:var(--muted); font-size:10px; margin-bottom:5px; }
-.account-status-value { font-size:12px; font-weight:700; }
+.license-top { display:flex;justify-content:space-between;gap:10px;align-items:center;position:relative;z-index:1; }
+.license-name { font-size:18px;font-weight:900; }
+.license-price { font-size:11px;color:var(--muted);margin-top:7px; }
+.license-empty { text-align:center;padding:30px 10px 15px;position:relative;z-index:1; }
+.license-symbol { font-size:34px;color:#b98aff;margin-bottom:14px; }
+.license-empty h3 { font-size:15px;margin-bottom:8px; }
+.license-empty p { color:var(--muted);font-size:11px;line-height:1.7;max-width:350px;margin:auto; }
 
-.account-status-indicator {
-    width:8px;
-    height:8px;
-    flex-shrink:0;
-    border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 12px rgba(114,217,155,.5);
+.client-download-card {
+    padding:22px;border:1px solid var(--border);border-radius:17px;
+    background:linear-gradient(135deg,#1a1424,#100d16);
+    display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
 
-.account-edit {
-    padding:17px;
-    border:1px solid var(--border);
-    border-radius:15px;
-    background:rgba(255,255,255,.02);
-    margin-bottom:17px;
+.download-left { display:flex;align-items:center;gap:14px; }
+.download-icon {
+    width:48px;height:48px;border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(174,114,255,.13);color:#d0adff;font-size:22px;
 }
 
-.account-edit-heading { font-size:12px; font-weight:800; margin-bottom:13px; }
+.download-name { font-size:14px;font-weight:800; }
+.download-version { color:var(--muted);font-size:10px;margin-top:6px; }
 
-.account-edit-row { display:flex; gap:9px; }
-.account-edit-row .auth-input { min-width:0; }
+.soon-button {
+    padding:12px 17px;border-radius:11px;
+    background:rgba(174,114,255,.1);border:1px solid var(--border);
+    color:#c9a5ff;font-size:10px;font-weight:800;white-space:nowrap;
+}
+
+.settings-card {
+    padding:20px;border:1px solid var(--border);border-radius:16px;
+    background:rgba(255,255,255,.02);margin-bottom:14px;
+}
+
+.settings-title { font-size:13px;font-weight:800;margin-bottom:7px; }
+.settings-description { color:var(--muted);font-size:10px;line-height:1.6;margin-bottom:15px; }
+
+.edit-row { display:flex;gap:9px; }
+.edit-row .auth-input { min-width:0; }
 
 .account-save {
-    padding:0 17px;
-    border:0;
-    border-radius:12px;
+    padding:0 17px;border:0;border-radius:12px;
     background:linear-gradient(110deg,#bd83ff,#8838ed);
-    color:#12091d;
-    font-size:11px;
-    font-weight:900;
-    transition:all .3s;
-    white-space:nowrap;
+    color:#12091d;font-size:11px;font-weight:900;transition:.3s;white-space:nowrap;
 }
 
-.account-save:hover { transform:translateY(-2px); box-shadow:0 7px 20px rgba(156,80,255,.25); }
-.account-save:disabled { opacity:.55; cursor:not-allowed; }
+.account-save:hover { transform:translateY(-2px); }
+.account-save:disabled { opacity:.55;cursor:not-allowed; }
 
-.account-message {
-    display:none;
-    padding:12px;
-    border-radius:11px;
-    font-size:11px;
-    line-height:1.5;
-    margin-bottom:15px;
+.security-row {
+    display:flex;align-items:center;justify-content:space-between;gap:15px;
+    padding:14px 0;border-top:1px solid rgba(255,255,255,.06);
 }
 
-.account-message.show { display:block; }
-.account-message.success { color:#c6f4d5; background:rgba(47,170,99,.1); border:1px solid rgba(47,170,99,.25); }
-.account-message.error { color:#ffc6ce; background:rgba(220,70,90,.1); border:1px solid rgba(220,70,90,.22); }
-
-.account-divider { height:1px; background:rgba(255,255,255,.06); margin:18px 0; }
+.security-row strong { display:block;font-size:11px; }
+.security-row span { display:block;color:var(--muted);font-size:10px;margin-top:5px; }
 
 .logout-button {
-    width:100%;
-    padding:14px;
-    border:1px solid rgba(255,110,130,.2);
-    border-radius:12px;
-    background:rgba(255,90,110,.06);
-    color:#ff9da9;
-    font-size:12px;
-    font-weight:700;
-    transition:all .3s;
+    width:100%;padding:14px;border:1px solid rgba(255,110,130,.2);
+    border-radius:12px;background:rgba(255,90,110,.06);
+    color:#ff9da9;font-size:12px;font-weight:700;transition:.3s;
 }
 
-.logout-button:hover {
-    background:rgba(255,90,110,.13);
-    border-color:rgba(255,110,130,.4);
-    transform:translateY(-1px);
-}
+.logout-button:hover { background:rgba(255,90,110,.13);border-color:rgba(255,110,130,.4); }
+.logout-button:disabled { opacity:.55;cursor:not-allowed; }
+
+.account-divider { height:1px;background:rgba(255,255,255,.06);margin:18px 0; }
 
 @media(max-width:850px) {
     header { flex-wrap:wrap; }
-    .hero { grid-template-columns:1fr; text-align:center; }
-    .hero-description { margin-left:auto; margin-right:auto; }
+    .hero { grid-template-columns:1fr;text-align:center; }
+    .hero-description { margin-left:auto;margin-right:auto; }
     .buttons { justify-content:center; }
-    .preview-wrap { max-width:600px; width:100%; margin:auto; }
+    .preview-wrap { max-width:600px;width:100%;margin:auto; }
     .client-window { transform:none; }
     .features,.pricing-grid { grid-template-columns:1fr; }
     nav { display:none; }
-    .changelog-card { padding:27px; }
+    .auth-modal.dashboard-mode { max-width:700px; }
 }
 
-@media(max-width:550px) {
+@media(max-width:600px) {
     header { padding:14px 20px; }
     .header-links { gap:6px; }
-    .header-button { font-size:10px; padding:10px 12px; }
+    .header-button { font-size:10px;padding:10px 12px; }
     .telegram-button { display:none; }
     .hero { padding:65px 20px; }
     .hero h1 { letter-spacing:-3px; }
-    .client-body { grid-template-columns:95px 1fr; padding:10px; }
-    .side-item { padding:10px 6px; font-size:9px; }
+    .client-body { grid-template-columns:95px 1fr;padding:10px; }
+    .side-item { padding:10px 6px;font-size:9px; }
     .module { padding:12px 9px; }
-    .changelog { padding:75px 20px; }
+    .changelog,.pricing { padding:75px 20px; }
     .changelog-card { padding:22px; }
     .version-number { font-size:23px; }
-    footer { flex-direction:column; text-align:center; }
+    footer { flex-direction:column;text-align:center; }
     .auth-modal { padding:29px 22px; }
-    .account-cover { margin:-29px -22px 0; }
-    .account-edit-row { flex-direction:column; }
+    .dashboard-layout { grid-template-columns:1fr;gap:17px; }
+    .dashboard-nav { display:grid;grid-template-columns:1fr 1fr; }
+    .dashboard-nav button { padding:12px 9px;font-size:10px; }
+    .dashboard-header { padding-right:25px; }
+    .dashboard-title { font-size:18px; }
+    .profile-card { padding:16px; }
+    .info-grid { grid-template-columns:1fr 1fr; }
+    .client-download-card { align-items:flex-start;flex-direction:column; }
+    .download-left { min-width:0; }
+    .edit-row { flex-direction:column; }
     .account-save { padding:14px; }
+}
+
+@media(max-width:380px) {
+    .info-grid { grid-template-columns:1fr; }
+    .dashboard-nav button { font-size:9px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
     *,*::before,*::after {
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        scroll-behavior:auto !important;
-        transition-duration:.01ms !important;
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
     }
-    .reveal { opacity:1; transform:none; }
+    .reveal { opacity:1;transform:none; }
 }
 </style>
 </head>
@@ -1073,16 +700,9 @@ footer strong { color:white; }
     </nav>
 
     <div class="header-links">
-        <a href="https://discord.gg/jxM94XcZbm"
-           class="header-button"
-           target="_blank"
-           rel="noopener noreferrer">Discord ↗</a>
-
+        <a href="https://discord.gg/jxM94XcZbm" class="header-button" target="_blank" rel="noopener noreferrer">Discord ↗</a>
         <span class="header-button telegram-button">Telegram: Скоро..</span>
-
-        <button class="header-button account-button" id="accountButton">
-            Войти
-        </button>
+        <button class="header-button account-button" id="accountButton">Войти</button>
     </div>
 </header>
 
@@ -1091,15 +711,12 @@ footer strong { color:white; }
 <section class="hero">
     <div class="hero-content">
         <div class="tag"><span class="dot"></span> MINECRAFT CLIENT</div>
-
         <h1>MORROW<br><span>CLIENT</span></h1>
-
         <p class="hero-description">
             Больше, чем просто клиент.
             Собственный стиль, продуманный интерфейс
             и внимание к каждой детали.
         </p>
-
         <div class="buttons">
             <a href="#pricing" class="btn btn-primary">Приобрести ↗</a>
             <a href="#features" class="btn btn-secondary">Подробнее ↓</a>
@@ -1112,7 +729,6 @@ footer strong { color:white; }
                 <div class="client-name">MORROW CLIENT</div>
                 <div class="client-version">v1.0.0</div>
             </div>
-
             <div class="client-body">
                 <div class="sidebar">
                     <div class="side-item active" data-category="visuals">✦ Visuals</div>
@@ -1120,29 +736,17 @@ footer strong { color:white; }
                     <div class="side-item" data-category="utilities">◇ Utilities</div>
                     <div class="side-item" data-category="config">⚙ Config</div>
                 </div>
-
                 <div class="modules" id="module-list">
                     <div class="module entered">
-                        <div>
-                            <div class="module-title">Fullbright</div>
-                            <div class="module-desc">Visual module</div>
-                        </div>
+                        <div><div class="module-title">Fullbright</div><div class="module-desc">Visual module</div></div>
                         <div class="toggle on" role="switch" aria-checked="true" tabindex="0"></div>
                     </div>
-
                     <div class="module entered">
-                        <div>
-                            <div class="module-title">Entity ESP</div>
-                            <div class="module-desc">Visual module</div>
-                        </div>
+                        <div><div class="module-title">Entity ESP</div><div class="module-desc">Visual module</div></div>
                         <div class="toggle" role="switch" aria-checked="false" tabindex="0"></div>
                     </div>
-
                     <div class="module entered">
-                        <div>
-                            <div class="module-title">Custom Crosshair</div>
-                            <div class="module-desc">Visual module</div>
-                        </div>
+                        <div><div class="module-title">Custom Crosshair</div><div class="module-desc">Visual module</div></div>
                         <div class="toggle on" role="switch" aria-checked="true" tabindex="0"></div>
                     </div>
                 </div>
@@ -1157,20 +761,17 @@ footer strong { color:white; }
         <h2>Создан с вниманием к деталям.</h2>
         <p>Всё, что нужно для комфортного игрового опыта.</p>
     </div>
-
     <div class="features">
         <div class="feature-card">
             <div class="feature-icon">✦</div>
             <h3>Собственный стиль</h3>
             <p>Уникальный интерфейс, плавные элементы и узнаваемая эстетика.</p>
         </div>
-
         <div class="feature-card">
             <div class="feature-icon">⚡</div>
             <h3>Оптимизация</h3>
             <p>Внимание к производительности и стабильности клиента.</p>
         </div>
-
         <div class="feature-card">
             <div class="feature-icon">◈</div>
             <h3>Развитие</h3>
@@ -1185,7 +786,6 @@ footer strong { color:white; }
         <h2>История обновлений.</h2>
         <p>Следи за развитием Morrow Client.</p>
     </div>
-
     <div class="changelog-container">
         <article class="changelog-card">
             <div class="changelog-top">
@@ -1195,53 +795,31 @@ footer strong { color:white; }
                 </div>
                 <div class="changelog-date">31 декабря 2026</div>
             </div>
-
             <div class="changelog-divider"></div>
-
             <p class="changelog-description">
                 Первый релиз Morrow Client. Начало развития проекта,
                 создание собственного интерфейса и базовой структуры клиента.
             </p>
-
             <div class="changelog-list">
                 <div class="change-item">
                     <div class="change-icon">✦</div>
-                    <div class="change-text">
-                        <strong>ClickGUI</strong>
-                        <span>Добавлен собственный интерфейс управления модулями.</span>
-                    </div>
+                    <div class="change-text"><strong>ClickGUI</strong><span>Добавлен собственный интерфейс управления модулями.</span></div>
                 </div>
-
                 <div class="change-item">
                     <div class="change-icon">◈</div>
-                    <div class="change-text">
-                        <strong>Категории</strong>
-                        <span>Добавлены разделы Visuals, HUD, Utilities и Config.</span>
-                    </div>
+                    <div class="change-text"><strong>Категории</strong><span>Добавлены разделы Visuals, HUD, Utilities и Config.</span></div>
                 </div>
-
                 <div class="change-item">
                     <div class="change-icon">⚡</div>
-                    <div class="change-text">
-                        <strong>Анимации интерфейса</strong>
-                        <span>Добавлены плавные переходы и анимации элементов.</span>
-                    </div>
+                    <div class="change-text"><strong>Анимации интерфейса</strong><span>Добавлены плавные переходы и анимации элементов.</span></div>
                 </div>
-
                 <div class="change-item">
                     <div class="change-icon">⚙</div>
-                    <div class="change-text">
-                        <strong>Базовая структура</strong>
-                        <span>Подготовлена основа для дальнейшего развития клиента.</span>
-                    </div>
+                    <div class="change-text"><strong>Базовая структура</strong><span>Подготовлена основа для дальнейшего развития клиента.</span></div>
                 </div>
             </div>
-
             <div class="changelog-footer">
-                <div class="changelog-status">
-                    <span class="status-dot"></span>
-                    Первый релиз
-                </div>
+                <div class="changelog-status"><span class="status-dot"></span>Первый релиз</div>
                 <span>MORROW CLIENT</span>
             </div>
         </article>
@@ -1254,7 +832,6 @@ footer strong { color:white; }
         <h2>Выбери свой Morrow.</h2>
         <p>Один клиент. Три варианта доступа.</p>
     </div>
-
     <div class="pricing-grid">
         <div class="price-card">
             <h3>Morrow 30d</h3>
@@ -1267,7 +844,6 @@ footer strong { color:white; }
             </ul>
             <a href="#contacts" class="btn">Приобрести</a>
         </div>
-
         <div class="price-card popular">
             <div class="popular-label">POPULAR</div>
             <h3>Morrow 1 Year</h3>
@@ -1280,7 +856,6 @@ footer strong { color:white; }
             </ul>
             <a href="#contacts" class="btn btn-primary">Приобрести</a>
         </div>
-
         <div class="price-card">
             <h3>Morrow Forever</h3>
             <div class="subtitle">Бессрочный доступ</div>
@@ -1305,15 +880,14 @@ footer strong { color:white; }
 <!-- AUTH MODAL -->
 
 <div class="auth-overlay" id="authOverlay">
-    <div class="auth-modal" role="dialog" aria-modal="true" aria-label="Morrow Account">
-
+    <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-label="Morrow Account">
         <button class="auth-close" id="authClose" aria-label="Закрыть">×</button>
 
-        <div class="auth-logo">MORROW<span>.</span></div>
-        <p class="auth-subtitle">Твой аккаунт в экосистеме Morrow.</p>
-
         <div id="authForms">
-            <div class="auth-tabs" id="authTabs">
+            <div class="auth-logo">MORROW<span>.</span></div>
+            <p class="auth-subtitle">Твой аккаунт в экосистеме Morrow.</p>
+
+            <div class="auth-tabs">
                 <button class="auth-tab active" data-tab="login">Вход</button>
                 <button class="auth-tab" data-tab="register">Регистрация</button>
             </div>
@@ -1323,102 +897,186 @@ footer strong { color:white; }
             <form class="auth-form active" id="loginForm">
                 <div class="auth-field">
                     <label class="auth-label" for="loginEmail">Электронная почта</label>
-                    <input class="auth-input" id="loginEmail" type="email"
-                           placeholder="example@email.com" autocomplete="email" required>
+                    <input class="auth-input" id="loginEmail" type="email" placeholder="example@email.com" autocomplete="email" required>
                 </div>
-
                 <div class="auth-field">
                     <label class="auth-label" for="loginPassword">Пароль</label>
-                    <input class="auth-input" id="loginPassword" type="password"
-                           placeholder="Твой пароль" autocomplete="current-password" required>
+                    <input class="auth-input" id="loginPassword" type="password" placeholder="Твой пароль" autocomplete="current-password" required>
                 </div>
-
                 <button class="auth-submit" type="submit">Войти в аккаунт</button>
             </form>
 
             <form class="auth-form" id="registerForm">
                 <div class="auth-field">
                     <label class="auth-label" for="registerNickname">Никнейм</label>
-                    <input class="auth-input" id="registerNickname" type="text"
-                           placeholder="YourNickname" minlength="3" maxlength="20"
-                           pattern="[A-Za-zА-Яа-яЁё0-9_]+" autocomplete="nickname" required>
+                    <input class="auth-input" id="registerNickname" type="text" placeholder="YourNickname" minlength="3" maxlength="20" pattern="[A-Za-zА-Яа-яЁё0-9_]+" autocomplete="nickname" required>
                 </div>
-
                 <div class="auth-field">
                     <label class="auth-label" for="registerEmail">Электронная почта</label>
-                    <input class="auth-input" id="registerEmail" type="email"
-                           placeholder="example@email.com" autocomplete="email" required>
+                    <input class="auth-input" id="registerEmail" type="email" placeholder="example@email.com" autocomplete="email" required>
                 </div>
-
                 <div class="auth-field">
                     <label class="auth-label" for="registerPassword">Пароль</label>
-                    <input class="auth-input" id="registerPassword" type="password"
-                           placeholder="Минимум 8 символов" minlength="8"
-                           autocomplete="new-password" required>
+                    <input class="auth-input" id="registerPassword" type="password" placeholder="Минимум 8 символов" minlength="8" autocomplete="new-password" required>
                 </div>
-
                 <button class="auth-submit" type="submit">Создать аккаунт</button>
-                <p class="auth-note">
-                    После регистрации мы отправим письмо для подтверждения твоей почты.
-                </p>
+                <p class="auth-note">После регистрации мы отправим письмо для подтверждения твоей почты.</p>
             </form>
         </div>
 
-        <!-- ACCOUNT DASHBOARD -->
+        <!-- PERSONAL ACCOUNT -->
 
         <div class="account-panel" id="accountPanel">
-            <div class="account-cover"></div>
-
-            <div class="account-profile">
-                <div class="account-avatar" id="accountAvatar">M</div>
-                <div class="account-nickname" id="accountNickname">Nickname</div>
-                <div class="account-email" id="accountEmail">email@example.com</div>
-            </div>
-
-            <div class="account-status-card">
-                <div class="account-status-left">
-                    <div class="account-status-icon">✦</div>
-                    <div>
-                        <div class="account-status-label">СТАТУС ПОЧТЫ</div>
-                        <div class="account-status-value" id="accountStatus">
-                            Почта подтверждена
-                        </div>
-                    </div>
+            <div class="dashboard-header">
+                <div>
+                    <div class="dashboard-label">MORROW ACCOUNT</div>
+                    <div class="dashboard-title">Личный кабинет</div>
+                    <div class="dashboard-caption">Управление твоим аккаунтом Morrow.</div>
                 </div>
-                <div class="account-status-indicator" id="accountStatusIndicator"></div>
             </div>
 
-            <div class="account-edit">
-                <div class="account-edit-heading">Настройки профиля</div>
+            <div class="dashboard-layout">
+                <aside class="dashboard-nav">
+                    <button class="active" data-page="overview"><span class="nav-icon">◈</span>Обзор</button>
+                    <button data-page="license"><span class="nav-icon">✦</span>Лицензия</button>
+                    <button data-page="client"><span class="nav-icon">▣</span>Мой клиент</button>
+                    <button data-page="settings"><span class="nav-icon">⚙</span>Настройки</button>
+                </aside>
 
-                <form id="nicknameForm">
-                    <div class="account-edit-row">
-                        <input class="auth-input" id="newNickname" type="text"
-                               placeholder="Новый никнейм" minlength="3" maxlength="20"
-                               pattern="[A-Za-zА-Яа-яЁё0-9_]+" required>
+                <div class="dashboard-content">
 
-                        <button class="account-save" type="submit" id="nicknameSave">
-                            Сохранить
-                        </button>
-                    </div>
-                </form>
+                    <!-- OVERVIEW -->
+                    <section class="dashboard-section active" id="page-overview">
+                        <div class="panel-heading">Добро пожаловать!</div>
+                        <p class="panel-description">Здесь находится основная информация о твоём аккаунте.</p>
+
+                        <div class="profile-card">
+                            <div class="account-avatar" id="accountAvatar">M</div>
+                            <div>
+                                <div class="account-nickname" id="accountNickname">Nickname</div>
+                                <div class="account-email" id="accountEmail">email@example.com</div>
+                            </div>
+                        </div>
+
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <div class="info-label">СТАТУС ПОЧТЫ</div>
+                                <div class="info-value"><span class="status-pill" id="emailStatus">Проверка...</span></div>
+                                <div class="info-sub">Подтверждение email</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-label">ДАТА РЕГИСТРАЦИИ</div>
+                                <div class="info-value" id="accountCreated">Загрузка...</div>
+                                <div class="info-sub">Дата создания аккаунта</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-label">АККАУНТ</div>
+                                <div class="info-value">Morrow ID</div>
+                                <div class="info-sub">Твой личный профиль</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-label">ЛИЦЕНЗИЯ</div>
+                                <div class="info-value">Не активна</div>
+                                <div class="info-sub">Пока нет приобретённого доступа</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- LICENSE -->
+                    <section class="dashboard-section" id="page-license">
+                        <div class="panel-heading">Моя лицензия</div>
+                        <p class="panel-description">Информация о приобретённом доступе к Morrow Client.</p>
+
+                        <div class="license-card">
+                            <div class="license-top">
+                                <div>
+                                    <div class="license-name">Morrow Client</div>
+                                    <div class="license-price">CLIENT ACCESS</div>
+                                </div>
+                                <span class="status-pill">Не активна</span>
+                            </div>
+                            <div class="license-empty">
+                                <div class="license-symbol">✦</div>
+                                <h3>У тебя пока нет лицензии</h3>
+                                <p>После приобретения доступа информация о тарифе и сроке действия появится здесь.</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:17px">
+                            <a href="#pricing" class="btn btn-primary" id="licenseBuy">Посмотреть тарифы ↗</a>
+                        </div>
+                    </section>
+
+                    <!-- CLIENT -->
+                    <section class="dashboard-section" id="page-client">
+                        <div class="panel-heading">Мой клиент</div>
+                        <p class="panel-description">Всё необходимое для работы с Morrow Client.</p>
+
+                        <div class="client-download-card">
+                            <div class="download-left">
+                                <div class="download-icon">✦</div>
+                                <div>
+                                    <div class="download-name">Morrow Client</div>
+                                    <div class="download-version">Текущая версия сайта: v1.0.0</div>
+                                </div>
+                            </div>
+                            <button class="soon-button" disabled>СКОРО</button>
+                        </div>
+
+                        <div class="info-grid" style="margin-top:15px">
+                            <div class="info-card">
+                                <div class="info-label">ВЕРСИЯ</div>
+                                <div class="info-value">v1.0.0</div>
+                                <div class="info-sub">Текущий релиз</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-label">СТАТУС ЗАГРУЗКИ</div>
+                                <div class="info-value">В разработке</div>
+                                <div class="info-sub">Загрузка появится позже</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SETTINGS -->
+                    <section class="dashboard-section" id="page-settings">
+                        <div class="panel-heading">Настройки аккаунта</div>
+                        <p class="panel-description">Управляй данными своего профиля.</p>
+
+                        <div class="settings-card">
+                            <div class="settings-title">Изменить никнейм</div>
+                            <div class="settings-description">Никнейм отображается в твоём профиле Morrow.</div>
+                            <form id="nicknameForm">
+                                <div class="edit-row">
+                                    <input class="auth-input" id="newNickname" type="text" placeholder="Новый никнейм" minlength="3" maxlength="20" pattern="[A-Za-zА-Яа-яЁё0-9_]+" required>
+                                    <button class="account-save" type="submit" id="nicknameSave">Сохранить</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-title">Безопасность</div>
+                            <div class="settings-description">Управление текущим сеансом авторизации.</div>
+                            <div class="security-row">
+                                <div>
+                                    <strong>Текущий аккаунт</strong>
+                                    <span>Выход из Morrow Account</span>
+                                </div>
+                            </div>
+                            <button class="logout-button" id="logoutButton">↗ Выйти из аккаунта</button>
+                        </div>
+
+                        <div class="account-message" id="accountMessage"></div>
+                    </section>
+
+                </div>
             </div>
-
-            <div class="account-message" id="accountMessage"></div>
-
-            <div class="account-divider"></div>
-
-            <button class="logout-button" id="logoutButton">
-                ↗ Выйти из аккаунта
-            </button>
         </div>
-
     </div>
 </div>
 
-<!-- GENERAL SCRIPTS -->
-
 <script>
+/* REVEAL */
+
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1426,30 +1084,32 @@ const revealObserver = new IntersectionObserver(entries => {
             revealObserver.unobserve(entry.target);
         }
     });
-}, { threshold:0.12 });
+},{threshold:.12});
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+/* CLICKGUI PREVIEW */
+
 const categories = {
-    visuals: [
+    visuals:[
         ['Fullbright','Visual module',true],
         ['Entity ESP','Visual module',false],
         ['Custom Crosshair','Visual module',true],
         ['No Render','Visual module',false]
     ],
-    hud: [
+    hud:[
         ['Target HUD','HUD module',true],
         ['Array List','HUD module',true],
         ['Armor HUD','HUD module',false],
         ['Watermark','HUD module',true]
     ],
-    utilities: [
+    utilities:[
         ['Notifications','Utility module',true],
         ['Auto Respawn','Utility module',false],
         ['Music Player','Utility module',false],
         ['Client Settings','Utility module',true]
     ],
-    config: [
+    config:[
         ['Interface','Config module',true],
         ['Theme','Config module',true],
         ['Profiles','Config module',false],
@@ -1459,19 +1119,16 @@ const categories = {
 
 const moduleList = document.getElementById('module-list');
 const categoryItems = document.querySelectorAll('.side-item');
-
 let currentCategory = 'visuals';
 let switchTimeout;
 
 function createModule(item,index) {
     const [name,description,enabled] = item;
-
     const module = document.createElement('div');
     module.className = 'module entering';
     module.style.transitionDelay = `${index*45}ms`;
 
     const info = document.createElement('div');
-
     const title = document.createElement('div');
     title.className = 'module-title';
     title.textContent = name;
@@ -1503,19 +1160,14 @@ function renderModules(category) {
 
     switchTimeout = setTimeout(() => {
         moduleList.innerHTML = '';
+        categories[category].forEach((item,index) => moduleList.appendChild(createModule(item,index)));
 
-        categories[category].forEach((item,index) => {
-            moduleList.appendChild(createModule(item,index));
-        });
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                [...moduleList.children].forEach(module => {
-                    module.classList.remove('entering');
-                    module.classList.add('entered');
-                });
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            [...moduleList.children].forEach(module => {
+                module.classList.remove('entering');
+                module.classList.add('entered');
             });
-        });
+        }));
     },230);
 }
 
@@ -1542,8 +1194,7 @@ moduleList.addEventListener('click',event => {
 });
 
 moduleList.addEventListener('keydown',event => {
-    if (event.target.classList.contains('toggle') &&
-        (event.key === 'Enter' || event.key === ' ')) {
+    if (event.target.classList.contains('toggle') && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         toggleModule(event.target);
     }
@@ -1556,9 +1207,23 @@ document.querySelectorAll('.feature-card,.price-card').forEach(card => {
         card.style.setProperty('--y',`${event.clientY-rect.top}px`);
     });
 });
-</script>
 
-<!-- SUPABASE AUTH -->
+/* DASHBOARD NAVIGATION */
+
+document.querySelectorAll('.dashboard-nav button').forEach(button => {
+    button.addEventListener('click',() => {
+        const page = button.dataset.page;
+
+        document.querySelectorAll('.dashboard-nav button').forEach(item => {
+            item.classList.toggle('active',item === button);
+        });
+
+        document.querySelectorAll('.dashboard-section').forEach(section => {
+            section.classList.toggle('active',section.id === `page-${page}`);
+        });
+    });
+});
+</script>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -1569,11 +1234,14 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3dKCLzeerCzdWrJ4s6BD8w_AVtAgFo9
 const supabase = createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 const overlay = document.getElementById('authOverlay');
+const modal = document.getElementById('authModal');
 const accountButton = document.getElementById('accountButton');
-const closeButton = document.getElementById('authClose');
-const authMessage = document.getElementById('authMessage');
+const authClose = document.getElementById('authClose');
+
 const authForms = document.getElementById('authForms');
 const accountPanel = document.getElementById('accountPanel');
+const authMessage = document.getElementById('authMessage');
+const accountMessage = document.getElementById('accountMessage');
 
 const loginForm = document.getElementById('loginForm');
 const registerForm = document.getElementById('registerForm');
@@ -1582,7 +1250,6 @@ const loginSubmit = loginForm.querySelector('button[type="submit"]');
 const registerSubmit = registerForm.querySelector('button[type="submit"]');
 
 let currentSession = null;
-let currentProfile = null;
 
 function openModal() {
     overlay.classList.add('open');
@@ -1594,14 +1261,24 @@ function closeModal() {
     document.body.classList.remove('modal-open');
 }
 
-function showMessage(message,type='success') {
+function showAuthMessage(message,type='success') {
     authMessage.textContent = message;
     authMessage.className = `auth-message show ${type}`;
 }
 
-function hideMessage() {
+function hideAuthMessage() {
     authMessage.textContent = '';
     authMessage.className = 'auth-message';
+}
+
+function showAccountMessage(message,type='success') {
+    accountMessage.textContent = message;
+    accountMessage.className = `account-message show ${type}`;
+}
+
+function hideAccountMessage() {
+    accountMessage.textContent = '';
+    accountMessage.className = 'account-message';
 }
 
 function setLoading(button,loading,normalText) {
@@ -1610,7 +1287,7 @@ function setLoading(button,loading,normalText) {
 }
 
 function switchTab(tab) {
-    hideMessage();
+    hideAuthMessage();
 
     document.querySelectorAll('.auth-tab').forEach(button => {
         button.classList.toggle('active',button.dataset.tab === tab);
@@ -1625,54 +1302,41 @@ document.querySelectorAll('.auth-tab').forEach(button => {
 });
 
 function showAuthForms(tab='login') {
+    modal.classList.remove('dashboard-mode');
     authForms.style.display = 'block';
     accountPanel.classList.remove('active');
     switchTab(tab);
 }
 
-function showAccount(profile,user) {
+function showAccount(user) {
+    modal.classList.add('dashboard-mode');
     authForms.style.display = 'none';
     accountPanel.classList.add('active');
 
-    const nickname =
-        profile?.nickname ||
-        user.user_metadata?.nickname ||
-        'Morrow User';
+    const nickname = user.user_metadata?.nickname || 'Morrow User';
 
     document.getElementById('accountNickname').textContent = nickname;
     document.getElementById('accountEmail').textContent = user.email || '';
-
     document.getElementById('accountAvatar').textContent =
         nickname.trim().charAt(0).toUpperCase() || 'M';
 
     document.getElementById('newNickname').value = nickname;
 
     const confirmed = Boolean(user.email_confirmed_at);
+    const emailStatus = document.getElementById('emailStatus');
 
-    document.getElementById('accountStatus').textContent =
-        confirmed ? 'Почта подтверждена' : 'Ожидает подтверждения';
+    emailStatus.textContent = confirmed ? 'Подтверждена' : 'Не подтверждена';
+    emailStatus.classList.toggle('verified',confirmed);
 
-    const indicator = document.getElementById('accountStatusIndicator');
+    const created = user.created_at ? new Date(user.created_at) : null;
+    document.getElementById('accountCreated').textContent =
+        created && !isNaN(created) ? created.toLocaleDateString('ru-RU') : 'Недоступно';
 
-    indicator.style.background = confirmed ? '#72d99b' : '#e6ad58';
-    indicator.style.boxShadow = confirmed
-        ? '0 0 12px rgba(114,217,155,.5)'
-        : '0 0 12px rgba(230,173,88,.5)';
-
-    accountButton.textContent = 'Аккаунт';
-}
-
-async function loadProfile(user) {
-    currentProfile = {
-        nickname:user.user_metadata?.nickname || 'Morrow User'
-    };
-
-    showAccount(currentProfile,user);
+    accountButton.textContent = nickname;
 }
 
 function resetAccountUI() {
     currentSession = null;
-    currentProfile = null;
     accountButton.textContent = 'Войти';
     showAuthForms('login');
 }
@@ -1685,45 +1349,41 @@ async function syncSession(session) {
         return;
     }
 
-    await loadProfile(session.user);
+    showAccount(session.user);
 }
-
-// Открытие аккаунта
 
 accountButton.addEventListener('click',async () => {
     openModal();
 
     if (currentSession?.user) {
-        await loadProfile(currentSession.user);
+        showAccount(currentSession.user);
     } else {
         showAuthForms('login');
     }
 });
 
-closeButton.addEventListener('click',closeModal);
+authClose.addEventListener('click',closeModal);
 
 overlay.addEventListener('click',event => {
     if (event.target === overlay) closeModal();
 });
 
 document.addEventListener('keydown',event => {
-    if (event.key === 'Escape' && overlay.classList.contains('open')) {
-        closeModal();
-    }
+    if (event.key === 'Escape' && overlay.classList.contains('open')) closeModal();
 });
 
-// Регистрация
+/* REGISTRATION */
 
 registerForm.addEventListener('submit',async event => {
     event.preventDefault();
-    hideMessage();
+    hideAuthMessage();
 
     const nickname = document.getElementById('registerNickname').value.trim();
     const email = document.getElementById('registerEmail').value.trim();
     const password = document.getElementById('registerPassword').value;
 
     if (!/^[A-Za-zА-Яа-яЁё0-9_]{3,20}$/.test(nickname)) {
-        showMessage('Никнейм должен содержать от 3 до 20 символов: буквы, цифры или _.','error');
+        showAuthMessage('Никнейм должен содержать от 3 до 20 символов: буквы, цифры или _.','error');
         return;
     }
 
@@ -1743,29 +1403,26 @@ registerForm.addEventListener('submit',async event => {
 
         if (data.session) {
             await syncSession(data.session);
-            showMessage('Аккаунт создан. Добро пожаловать в Morrow!','success');
         } else {
-            showMessage(
-                'Почти готово! Мы отправили письмо на '+email+
-                '. Перейди по ссылке в письме, чтобы подтвердить почту, а затем войди в аккаунт.',
+            showAuthMessage(
+                'Мы отправили письмо на '+email+'. Перейди по ссылке в письме, чтобы подтвердить почту, а затем войди в аккаунт.',
                 'success'
             );
             registerForm.reset();
         }
-
     } catch(error) {
         console.error('Registration error:',error);
-        showMessage(error.message || 'Не удалось создать аккаунт.','error');
+        showAuthMessage(error.message || 'Не удалось создать аккаунт.','error');
     } finally {
         setLoading(registerSubmit,false,'Создать аккаунт');
     }
 });
 
-// Вход
+/* LOGIN */
 
 loginForm.addEventListener('submit',async event => {
     event.preventDefault();
-    hideMessage();
+    hideAuthMessage();
 
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
@@ -1773,46 +1430,34 @@ loginForm.addEventListener('submit',async event => {
     setLoading(loginSubmit,true,'Войти в аккаунт');
 
     try {
-        const {data,error} = await supabase.auth.signInWithPassword({
-            email,
-            password
-        });
-
+        const {data,error} = await supabase.auth.signInWithPassword({email,password});
         if (error) throw error;
 
         await syncSession(data.session);
-        showMessage('Ты успешно вошёл в Morrow Account.','success');
-
     } catch(error) {
         console.error('Login error:',error);
-        showMessage(error.message || 'Не удалось войти в аккаунт.','error');
+        showAuthMessage(error.message || 'Не удалось войти в аккаунт.','error');
     } finally {
         setLoading(loginSubmit,false,'Войти в аккаунт');
     }
 });
 
-// Изменение никнейма
+/* NICKNAME UPDATE */
 
 document.getElementById('nicknameForm').addEventListener('submit',async event => {
     event.preventDefault();
+    hideAccountMessage();
 
-    const input = document.getElementById('newNickname');
+    const nickname = document.getElementById('newNickname').value.trim();
     const saveButton = document.getElementById('nicknameSave');
-    const nickname = input.value.trim();
-    const message = document.getElementById('accountMessage');
-
-    message.className = 'account-message';
-    message.textContent = '';
 
     if (!/^[A-Za-zА-Яа-яЁё0-9_]{3,20}$/.test(nickname)) {
-        message.textContent = 'Никнейм должен содержать от 3 до 20 символов.';
-        message.className = 'account-message show error';
+        showAccountMessage('Никнейм должен содержать от 3 до 20 символов.','error');
         return;
     }
 
     if (!currentSession?.user) {
-        message.textContent = 'Сначала войди в аккаунт.';
-        message.className = 'account-message show error';
+        showAccountMessage('Сначала войди в аккаунт.','error');
         return;
     }
 
@@ -1831,31 +1476,25 @@ document.getElementById('nicknameForm').addEventListener('submit',async event =>
             user:data.user
         };
 
-        currentProfile = {nickname};
-        showAccount(currentProfile,data.user);
-
-        message.textContent = 'Никнейм успешно обновлён.';
-        message.className = 'account-message show success';
+        showAccount(data.user);
+        showAccountMessage('Никнейм успешно обновлён.','success');
 
     } catch(error) {
         console.error('Nickname update error:',error);
-
-        message.textContent = error.message || 'Не удалось обновить никнейм.';
-        message.className = 'account-message show error';
-
+        showAccountMessage(error.message || 'Не удалось обновить никнейм.','error');
     } finally {
         saveButton.disabled = false;
         saveButton.textContent = 'Сохранить';
     }
 });
 
-// Выход
+/* LOGOUT */
 
 document.getElementById('logoutButton').addEventListener('click',async () => {
-    const logoutButton = document.getElementById('logoutButton');
+    const button = document.getElementById('logoutButton');
 
-    logoutButton.disabled = true;
-    logoutButton.textContent = 'Выходим...';
+    button.disabled = true;
+    button.textContent = 'Выходим...';
 
     try {
         const {error} = await supabase.auth.signOut();
@@ -1863,34 +1502,25 @@ document.getElementById('logoutButton').addEventListener('click',async () => {
 
         resetAccountUI();
         closeModal();
-
     } catch(error) {
         console.error('Logout error:',error);
-
-        const message = document.getElementById('accountMessage');
-        message.textContent = 'Не удалось выйти: '+error.message;
-        message.className = 'account-message show error';
-
+        showAccountMessage('Не удалось выйти: '+error.message,'error');
     } finally {
-        logoutButton.disabled = false;
-        logoutButton.textContent = '↗ Выйти из аккаунта';
+        button.disabled = false;
+        button.textContent = '↗ Выйти из аккаунта';
     }
 });
 
-// Восстановление сессии после перезагрузки
+/* RESTORE SESSION */
 
 const {data:sessionData,error:sessionError} = await supabase.auth.getSession();
 
-if (sessionError) {
-    console.error('Session error:',sessionError.message);
-}
+if (sessionError) console.error('Session error:',sessionError.message);
 
 await syncSession(sessionData.session);
 
-// Слежение за изменением авторизации
-
 supabase.auth.onAuthStateChange((event,session) => {
-    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+    if (['SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED','USER_UPDATED'].includes(event)) {
         setTimeout(() => syncSession(session),0);
     }
 });
